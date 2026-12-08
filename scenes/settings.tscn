@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://djiqj3p203q"]
+
+[ext_resource type="Texture2D" uid="uid://d3h805eaywywg" path="res://assets/UI/settings.png" id="1_5p8wc"]
+[ext_resource type="Script" uid="uid://d4lr80olfbh7j" path="res://scenes/settings.gd" id="2_6wm04"]
+[ext_resource type="Texture2D" uid="uid://crxr13v4edfqb" path="res://assets/UI/clear_save_btn.png" id="2_r6d6q"]
+[ext_resource type="Texture2D" uid="uid://cbguaoe5r8fnl" path="res://assets/UI/back_btn.png" id="4_f4mfi"]
+[ext_resource type="Texture2D" uid="uid://mgbnrwty3dn8" path="res://assets/UI/setting/ply_ms.png" id="5_gis3k"]
+[ext_resource type="Texture2D" uid="uid://dk05i2iq3b6sn" path="res://assets/UI/setting/scrn_ms.png" id="6_83j8s"]
+[ext_resource type="Texture2D" uid="uid://cd13gfqrjgfso" path="res://assets/UI/sound_nob.png" id="7_83j8s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_83j8s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gjs24"]
+
+[node name="Control" type="TextureRect" unique_id=1690040830]
+process_mode = 3
+top_level = true
+z_index = 4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5p8wc")
+script = ExtResource("2_6wm04")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=2077008960]
+layout_mode = 0
+offset_left = 1072.0
+offset_top = 120.0
+offset_right = 1608.0
+offset_bottom = 408.0
+
+[node name="TextureRect" type="TextureRect" parent="TextureButton" unique_id=1633069999]
+layout_mode = 0
+offset_left = -223.99998
+offset_top = -16.000006
+offset_right = 756.0
+offset_bottom = 284.0
+rotation = -0.2617994
+scale = Vector2(0.7, 0.7)
+pivot_offset = Vector2(441.47412, 149.99988)
+texture = ExtResource("2_r6d6q")
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=85628247]
+layout_mode = 0
+offset_left = 1312.0
+offset_top = 832.0
+offset_right = 1848.0
+offset_bottom = 1120.0
+
+[node name="TextureRect" type="TextureRect" parent="TextureButton2" unique_id=656477701]
+layout_mode = 0
+offset_left = -95.999985
+offset_top = -64.00001
+offset_right = 924.0
+offset_bottom = 386.0
+rotation = -0.08726646
+scale = Vector2(0.45, 0.45)
+pivot_offset = Vector2(441.47412, 149.99988)
+texture = ExtResource("4_f4mfi")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=400262345]
+anchor_mode = 0
+
+[node name="LinkButton" type="LinkButton" parent="." unique_id=1494842917]
+layout_mode = 0
+offset_left = 1120.0
+offset_top = 992.0
+offset_right = 1448.0
+offset_bottom = 1032.0
+uri = "https://arkeiamusic.itch.io/"
+
+[node name="TextureButton3" type="TextureButton" parent="." unique_id=1846753786]
+layout_mode = 0
+offset_left = 584.0
+offset_top = 296.0
+offset_right = 884.0
+offset_bottom = 596.0
+scale = Vector2(0.7, 0.7)
+
+[node name="plyms" type="TextureRect" parent="TextureButton3" unique_id=1361601653]
+visible = false
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 300.0
+pivot_offset = Vector2(140, 139.99997)
+texture = ExtResource("5_gis3k")
+
+[node name="scrms" type="TextureRect" parent="TextureButton3" unique_id=1123901338]
+visible = false
+layout_mode = 0
+offset_top = -9.999999
+offset_right = 300.0
+offset_bottom = 290.0
+pivot_offset = Vector2(150, 149.99997)
+texture = ExtResource("6_83j8s")
+
+[node name="HSlider" type="HSlider" parent="." unique_id=1789911946]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 696.0
+offset_right = 605.99994
+offset_bottom = 796.0
+scale = Vector2(0.8, 0.8)
+theme_override_icons/grabber = ExtResource("7_83j8s")
+theme_override_icons/grabber_highlight = ExtResource("7_83j8s")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_83j8s")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_gjs24")
+
+[node name="HSlider2" type="HSlider" parent="." unique_id=56404967]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 875.0
+offset_right = 605.99994
+offset_bottom = 975.0
+scale = Vector2(0.8, 0.8)
+theme_override_icons/grabber = ExtResource("7_83j8s")
+theme_override_icons/grabber_highlight = ExtResource("7_83j8s")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_83j8s")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_gjs24")
+
+[node name="HSlider3" type="HSlider" parent="." unique_id=8334864]
+layout_mode = 0
+offset_left = 136.00002
+offset_top = 1055.0001
+offset_right = 605.99994
+offset_bottom = 1155.0001
+scale = Vector2(0.8, 0.8)
+theme_override_icons/grabber = ExtResource("7_83j8s")
+theme_override_icons/grabber_highlight = ExtResource("7_83j8s")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_83j8s")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_gjs24")
+
+[connection signal="mouse_entered" from="TextureButton" to="." method="_on_texture_button_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton" to="." method="_on_texture_button_mouse_exited"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="mouse_entered" from="TextureButton2" to="." method="_on_texture_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton2" to="." method="_on_texture_button_2_mouse_exited"]
+[connection signal="pressed" from="TextureButton2" to="." method="_on_texture_button_2_pressed"]
+[connection signal="mouse_entered" from="TextureButton3" to="." method="_on_texture_button_3_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton3" to="." method="_on_texture_button_3_mouse_exited"]
+[connection signal="pressed" from="TextureButton3" to="." method="_on_texture_button_3_pressed"]
+[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="HSlider2" to="." method="_on_h_slider_2_value_changed"]
+[connection signal="value_changed" from="HSlider3" to="." method="_on_h_slider_3_value_changed"]

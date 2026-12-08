@@ -4,9 +4,9 @@ const GACHA_ROLL_COST: int = 150
 
 enum GachaType {Weapon, GachaSkin, Item}
 
-enum GachaWeapons {SwordAndShield, GachaSpear}#, Hammer, Gun, Bomb} # 6.25%
-enum GachaSkins {Hero}#, Girl, Eye, Skull} # 12.25%
-enum GachaItems {}#Magnet, ChronosPocketwatch, ProfHat, Map, HPBonus} # 81.5%
+enum GachaWeapons {SwordAndShield, GachaSpear, Gun}#, Hammer, Gun, Bomb} # 6.25%
+enum GachaSkins {Hero, Girl, Anime}#, Girl, Eye, Skull} # 12.25%
+enum GachaItems {Inventory_I, Inventory_II, Magnet, ProfHat, HPBonus, EasyMode, RunningShoes, ExtraLife, Feature, Map}#, ChronosPocketwatch, , , , HardMode, } # 81.5%
 
 const WEAPON_ODDS: float = 6.25
 const SKIN_ODDS: float = 12.25

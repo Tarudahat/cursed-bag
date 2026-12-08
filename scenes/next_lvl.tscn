@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://xwu5p6dund6p" path="res://scenes/next_lvl.gd" id="1_3e5mk"]
 [ext_resource type="Texture2D" uid="uid://ffdkvsk2jc3c" path="res://assets/tileset/exit.png" id="2_3e5mk"]
+[ext_resource type="Texture2D" uid="uid://dx73lk1fm6fpb" path="res://assets/tileset/exit_sign.png" id="3_7sd6t"]
+[ext_resource type="Texture2D" uid="uid://csysa6m82s4y4" path="res://assets/tileset/boss_sign.png" id="4_we6uh"]
+[ext_resource type="Texture2D" uid="uid://dknpsb0saraqb" path="res://assets/tileset/next_sign.png" id="5_683ay"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_usoye"]
 radius = 72.0
 
 [node name="Area2D" type="Area2D" unique_id=496307312]
+process_mode = 3
 z_index = 1
 collision_layer = 0
 collision_mask = 2
@@ -21,4 +25,27 @@ texture = ExtResource("2_3e5mk")
 position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_usoye")
 
+[node name="signs" type="Node2D" parent="." unique_id=1656104713]
+z_index = -1
+position = Vector2(1, 27)
+
+[node name="Sprite2D4" type="Sprite2D" parent="signs" unique_id=233443100]
+visible = false
+position = Vector2(0, -168)
+texture = ExtResource("5_683ay")
+
+[node name="Sprite2D3" type="Sprite2D" parent="signs" unique_id=931366970]
+visible = false
+position = Vector2(0, -168)
+texture = ExtResource("4_we6uh")
+
+[node name="Sprite2D2" type="Sprite2D" parent="signs" unique_id=1490352620]
+visible = false
+position = Vector2(0, -168)
+texture = ExtResource("3_7sd6t")
+
+[node name="Timer" type="Timer" parent="." unique_id=906061863]
+one_shot = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://i6kd6ihl60xu"]
+
+[ext_resource type="Texture2D" uid="uid://sihfm8o52jok" path="res://assets/UI/curse_squigle.png" id="1_4gs4q"]
+[ext_resource type="Texture2D" uid="uid://vn87sup45wgp" path="res://assets/UI/curse_squigle2.png" id="2_t3wta"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8or72"]
+atlas = ExtResource("1_4gs4q")
+region = Rect2(0, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcbn3"]
+atlas = ExtResource("2_t3wta")
+region = Rect2(0, 0, 400, 200)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8or72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hcbn3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.5
+}]

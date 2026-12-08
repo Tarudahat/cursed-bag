@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://835v8i542wfl"]
+
+[ext_resource type="Script" uid="uid://b2856ub308vxl" path="res://loadout_display.gd" id="1_qmsjw"]
+
+[node name="loadout_display" type="HBoxContainer" unique_id=1928538096]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_qmsjw")

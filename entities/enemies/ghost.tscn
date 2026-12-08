@@ -36,15 +36,19 @@ animations = [{
 radius = 88.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j4uan"]
-radius = 547.0329
+radius = 463.24292
 
 [node name="Ghost" type="CharacterBody2D" unique_id=665126917]
 collision_layer = 4
-collision_mask = 5
+collision_mask = 145
 motion_mode = 1
 platform_on_leave = 2
 script = ExtResource("1_djdh1")
+min_spawn_count = 7
+max_spawn_count = 20
 value = 5
+hp = 15
+interacts_with_floor = false
 auto_free_on_death = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1786150918]

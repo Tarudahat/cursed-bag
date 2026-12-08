@@ -1,17 +1,25 @@
 extends CharEntity
 class_name Player
 
-const SPEED = 720.0
+var player_spear_texture = preload("res://assets/player/spear.png")
+var bullet_rsrc = preload("res://entities/enemies/bullet.tscn")
+var rocket_rsrc = preload("res://entities/enemies/rocket.tscn")
+var current_sprite: AnimatedSprite2D
+
+const SPEED = 700.0
 const JUMP_VELOCITY = -400.0
 
 const CAM_SPEED = 900
+var cam_speed_multiply = 1.0
 const CAM_SCRN_CHANGE_SPEED = 800 * 5.2
 const MAX_CAM_DIST = 300.0
 
+var target_look_coord: Vector2
+
 var screen_change_cam_target: Vector2
-var should_change_screen_target: bool = false
+var should_change_screen_target: bool = true
 var screen_change_cam_target_set: bool = false
-var moved_room: bool = false
+var moved_room: bool = true
 
 var cam_target_distance = 0
 var cam_target_direction: Vector2
@@ -36,7 +44,10 @@ var atk = atk_max;
 var is_inv = false
 var gems = 0
 var keys = 0
-var curse_cap = 300
+
+var curse_cap = 350
+var hp_min= 25
+var atk_min = 5
 
 var attacking = false
 var attacking_cooldown = false
@@ -58,6 +69,7 @@ func _ready() -> void:
 	active_weapon = Persistant.persistant_data["active_weapon"] as Gacha.GachaWeapons
 	
 	$Spear/CollisionShape2D.disabled = true
+	$Spear/Sprite2D.texture = player_spear_texture
 	
 	if active_weapon != Gacha.GachaWeapons.SwordAndShield:
 		$Sword.hide()
@@ -73,25 +85,29 @@ func _ready() -> void:
 			$Spear.spear_owner = self
 			$Spear.throw_height = 200
 			$Spear/AnimationPlayer.speed_scale = 1.5
+		Gacha.GachaWeapons.Gun:
+			$Gun.visible = true
 	
 	match Persistant.persistant_data["active_skin"] as Gacha.GachaSkins:
+		Gacha.GachaSkins.Hero:
+			current_sprite = $sprite/hero
+		Gacha.GachaSkins.Girl:
+			current_sprite = $sprite/girl
+		Gacha.GachaSkins.Anime:
+			current_sprite = $sprite/anime
 		_:
-			pass
-	
-	Globals.player_node = self
-	if Globals.player_ui == null:
-		var player_ui = player_ui_rsrc.instantiate()
-		get_parent().get_parent().add_child.call_deferred(player_ui)
-		Globals.player_ui = player_ui
-	
-	item_slots = Globals.player_ui.get_node("PlayerUI/ItemSlots")
-	for item_slot_idx in range(0,inventory_size):
-		item_slots.get_children()[item_slot_idx].visible = true
+			current_sprite = $sprite/hero
+			
+	current_sprite.visible = true
 	
 	super()
+	Globals.player_node = self
 	
+	if Persistant.is_gacha_item_equipped(Gacha.GachaItems.HPBonus):
+		max_hp += 100
 	if Globals.player_gems != -1:
 		gems = Globals.player_gems
+		
 		hp = Globals.player_current_hp
 		perma_shield = Globals.perm_shield
 		curse_cap = Globals.curse_cap
@@ -100,12 +116,31 @@ func _ready() -> void:
 		hp = max_hp
 		atk = atk_max
 		gems = 0
+		if Persistant.is_gacha_item_equipped(Gacha.GachaItems.EasyMode):
+			curse_cap *= 2
 		Globals.curse_cap = curse_cap
 	
-	$sprite.material.set_shader_parameter("enabled", false)
+	if Globals.player_ui == null:
+		var player_ui = player_ui_rsrc.instantiate()
+		get_parent().get_parent().add_child.call_deferred(player_ui)
+		Globals.player_ui = player_ui.get_node("PlayerUI")
+	
+	if Persistant.is_gacha_item_equipped(Gacha.GachaItems.Inventory_I):
+		inventory_size += 1
+	if Persistant.is_gacha_item_equipped(Gacha.GachaItems.Inventory_II):
+		inventory_size += 1
+	
+	item_slots = Globals.player_ui.get_node("ItemSlots")
+	for item_slot_idx in range(0,inventory_size):
+		item_slots.get_children()[item_slot_idx].visible = true
+	
+	current_sprite.material.set_shader_parameter("enabled", false)
 	$Camera2D.top_level = true
 	$Camera2D.global_position = global_position
 	room_respawn_point = global_position
+
+	if Persistant.is_gacha_item_equipped(Gacha.GachaItems.RunningShoes):
+		speed_multiply = 1.3
 
 
 func _process(delta: float) -> void:
@@ -117,30 +152,38 @@ func _process(delta: float) -> void:
 		$Camera2D.limit_right = group_cam_limits[1].x
 
 	# stat max calc based on curse cap
-	var a = curse_cap - gems
-	if Globals.player_gems != gems: # got gems
-		if a <= 0:
-			a = float(curse_cap) / 10
+	var inv_curse_percentage: float = 1.0 - (min(gems, curse_cap) as float / curse_cap as float)
+	
+	var curse_hp = hp_min + inv_curse_percentage * (max_hp - hp_min)
+	if hp > curse_hp: # cap
+		hp = round(curse_hp)
 
-		if hp > max_hp * (float(a) / curse_cap): # cap
-			hp = round(max_hp * (float(a) / curse_cap))
-
-		if atk > atk_max * (float(a) / curse_cap): # cap
-			atk = round(atk_max * (float(a) / curse_cap))
+	var bullet_atk = 0
+	var curse_atk = atk_min + inv_curse_percentage * (atk_max - atk_min)
+	if atk > curse_atk: # cap
+		atk = round(curse_atk)
+		
+	if has_node("Spear"):
+		$Spear.dmg  = round(atk_min + inv_curse_percentage * (15 - atk_min))
+		
+	bullet_atk = round(atk_min + inv_curse_percentage * (10 - atk_min))
+		
+	if gems >= curse_cap:
+		apply_status_effect(StatusEffect.INSTANT_DEATH, 0.1)
+		
+	if Globals.player_gems != gems:
 		Globals.player_gems = gems
 	Globals.player_current_hp = hp
 	
 
 	# curse level effects
-	if (gems >= curse_cap * 0.70):
-		can_jump = false
-		
+	can_jump = (gems < curse_cap * 0.70)
 	can_fire = !(gems >= curse_cap * 0.25)
 		
 	match active_weapon:
 		Gacha.GachaWeapons.SwordAndShield:
 			
-			if (gems >= curse_cap * 0.35) && not perma_shield:
+			if (gems >= curse_cap * 0.40) && not perma_shield:
 				$Shield.set_collision_layer_value(4, false)
 				$Shield.visible = false
 			else:
@@ -171,8 +214,7 @@ func _process(delta: float) -> void:
 				attacking_cooldown = true
 				atk_angl_init = (get_local_mouse_position() - $Sword.position).angle()
 				atk_angl = atk_angl_init - PI / 2.5
-				Sounds.sword.play()
-				Sounds.sword.position = global_position
+				Sounds.play_swing(global_position)
 				
 		Gacha.GachaWeapons.GachaSpear:
 			if has_node("Spear"):
@@ -184,10 +226,38 @@ func _process(delta: float) -> void:
 				
 				# attack throw spear
 				if Input.is_action_pressed("fire_btn"):
-					if can_fire && !fire_cooldown && !$Spear.being_thrown && !$Spear.being_jabbed:
+					if (gems < curse_cap * 0.40) && !fire_cooldown && !$Spear.being_thrown && !$Spear.being_jabbed:
 						$Spear.init_throw(to_global(get_local_mouse_position()))
 						fire_cooldown = true
-						$blast_timer.start()
+						$blast_timer.start(1.0)
+		Gacha.GachaWeapons.Gun:
+			# attack shoot
+			if Input.is_action_pressed("hit_btn") && !attacking_cooldown:
+				var bullet = bullet_rsrc.instantiate()
+				bullet.player_owned = true
+				bullet.dmg = bullet_atk
+				bullet.speed *= 2
+				bullet.direction = current_sprite.position.direction_to(target_look_coord)
+				bullet.global_position = current_sprite.global_position + 300 * bullet.direction
+				
+				get_parent().add_child(bullet)
+				$atk_timer.start(0.18)
+				attacking_cooldown = true
+	
+			# launch rocket
+			if Input.is_action_pressed("fire_btn"):
+				if (gems < curse_cap * 0.40) && !fire_cooldown:
+					var bullet = rocket_rsrc.instantiate()
+					bullet.player_owned = true
+					bullet.speed *= 2
+					bullet.target_position = to_global(get_local_mouse_position())
+					bullet.global_position = current_sprite.global_position + 300 * current_sprite.position.direction_to(target_look_coord)
+					
+					get_parent().add_child(bullet)
+					
+					fire_cooldown = true
+					$blast_timer.start(1.0)
+					
 	# jump
 	if Input.is_action_just_pressed("ui_accept") && !in_air && can_jump:
 		in_air = true
@@ -206,16 +276,18 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	
 	if direction == Vector2.UP:
-		$sprite.play("back")
+		current_sprite.play("back")
 	elif direction == Vector2.DOWN:
-		$sprite.play("front")
+		current_sprite.play("front")
 	elif direction != Vector2.ZERO:
-		$sprite.play("side")
-		$sprite.flip_h = direction.x > 0
+		current_sprite.play("side")
+		current_sprite.flip_h = direction.x > 0
 
 	if direction || has_status_effect(CharEntity.StatusEffect.BOUNCY):
+		
+			
 		velocity = direction * SPEED * speed_multiply
-		cam_target_distance = move_toward(cam_target_distance, MAX_CAM_DIST, CAM_SPEED * abs(speed_multiply) * delta)
+		cam_target_distance = move_toward(cam_target_distance, MAX_CAM_DIST, CAM_SPEED * abs(speed_multiply) * delta * cam_speed_multiply)
 		cam_target_distance = clamp(cam_target_distance, -MAX_CAM_DIST, MAX_CAM_DIST)
 		cam_target_direction = (direction * speed_multiply).normalized()
 	else:
@@ -228,20 +300,26 @@ func _physics_process(delta: float) -> void:
 
 		if screen_change_cam_target_set:
 			$Camera2D.limit_enabled = !should_change_screen_target
-			$Camera2D.global_position.x = move_toward($Camera2D.global_position.x, screen_change_cam_target.x, CAM_SCRN_CHANGE_SPEED * delta)
-			$Camera2D.global_position.y = move_toward($Camera2D.global_position.y, screen_change_cam_target.y, CAM_SCRN_CHANGE_SPEED * delta * 10 / 16)
+			$Camera2D.global_position.x = move_toward($Camera2D.global_position.x, screen_change_cam_target.x, CAM_SCRN_CHANGE_SPEED * delta * cam_speed_multiply)
+			$Camera2D.global_position.y = move_toward($Camera2D.global_position.y, screen_change_cam_target.y, CAM_SCRN_CHANGE_SPEED * delta * 10 / 16 * cam_speed_multiply)
 			
 			if screen_change_cam_target.is_equal_approx($Camera2D.global_position):
+				cam_speed_multiply = 1.0
 				should_change_screen_target = false
 				screen_change_cam_target_set = false
 				$Camera2D.limit_enabled = true
 	else:
+		if has_status_effect(CharEntity.StatusEffect.BOUNCY):
+			cam_speed_multiply = 2.5
+			
 		var cam_target = global_position + cam_target_direction * cam_target_distance
-		$Camera2D.global_position.x = move_toward($Camera2D.global_position.x, cam_target.x, CAM_SPEED * abs(speed_multiply) * delta)
-		$Camera2D.global_position.y = move_toward($Camera2D.global_position.y, cam_target.y, CAM_SPEED * abs(speed_multiply) * delta)
+		$Camera2D.global_position.x = move_toward($Camera2D.global_position.x, cam_target.x, CAM_SPEED * abs(speed_multiply) * delta * cam_speed_multiply)
+		$Camera2D.global_position.y = move_toward($Camera2D.global_position.y, cam_target.y, CAM_SPEED * abs(speed_multiply) * delta * cam_speed_multiply)
 		
-	var target_look_coord = get_local_mouse_position() # around player
-	# get_global_mouse_position() - $Camera2D.get_screen_center_position() # around screen center
+	if Persistant.settings["weapon_target_method"] == 0:
+		target_look_coord = get_local_mouse_position() # around player
+	else:
+		target_look_coord = get_global_mouse_position() - $Camera2D.get_screen_center_position() # around screen center
 	
 	match active_weapon:
 		Gacha.GachaWeapons.SwordAndShield:
@@ -265,8 +343,12 @@ func _physics_process(delta: float) -> void:
 		Gacha.GachaWeapons.GachaSpear:
 			
 			if has_node("Spear"):
-				$Spear.look_at(to_global(target_look_coord))
+				$Spear.rotation = $sprite.get_angle_to(to_global(target_look_coord))
 				$Spear.position = $sprite.position + target_look_coord.normalized() * 120
+				
+		Gacha.GachaWeapons.Gun:
+			$Gun.rotation = $sprite.get_angle_to(to_global(target_look_coord))
+			$Gun.position = $sprite.position + target_look_coord.normalized() * 120
 	
 	set_collision_mask_value(2, !has_status_effect(CharEntity.StatusEffect.HOVER))
 	
@@ -283,9 +365,11 @@ func _physics_process(delta: float) -> void:
 			air_t += 3.6 * delta
 			
 		$sprite.position.y = sin(air_t) * -150
+		status_indicator.position.y =  sin(air_t) * -150
 		$Sword.position.y = sin(air_t) * -150
 		$Shield.position.y = sin(air_t) * -150
 		if sin(air_t) < 0:
+			status_indicator.position.y = 0
 			$sprite.position.y = 0
 			$Sword.position.y = 0
 			$Shield.position.y = 0
@@ -298,13 +382,24 @@ func _physics_process(delta: float) -> void:
 			air_t = 0
 
 	#sword layering	& direction
-	if has_node("Spear"):
-		if fposmod($Spear.rotation, PI * 2) < PI * 4 / 5:
-			$Sword.z_index = 2
-			$Spear.z_index = 2
-		else:
-			$Sword.z_index = 0
-			$Spear.z_index = 0
+	match active_weapon:
+		Gacha.GachaWeapons.GachaSpear:
+			if has_node("Spear"):
+				if fposmod($Spear.rotation, PI * 2) < PI * 4 / 5:
+					$Spear.z_index = 2
+				else:
+					$Spear.z_index = 0
+		Gacha.GachaWeapons.SwordAndShield:
+			if fposmod($Sword.rotation, PI * 2) < PI * 4 / 5:
+				$Sword.z_index = 2
+			else:
+				$Sword.z_index = 0
+		Gacha.GachaWeapons.Gun:
+			if fposmod($Gun.rotation, PI * 2) < PI * 4 / 5:
+				$Gun.z_index = 2
+			else:
+				$Gun.z_index = 0
+
 
 	$Sword.look_at(to_global(current_sword_look + $Sword.position))
 	$Shield.look_at(to_global(target_look_coord))
@@ -320,12 +415,11 @@ func _on_atk_timer_timeout() -> void:
 func _on_sword_body_entered(body: Node2D) -> void:
 	if attacking:
 		if body is CharEntity && !(body is Player):
+			body.knockback(global_position.direction_to(body.global_position) * knockback_strength)
 			if is_bouncer:
-				body.knockback(global_position.direction_to(body.global_position) * knockback_strength)
 				body.apply_status_effect(CharEntity.StatusEffect.BOUNCY)
-			else:
-				body.knockback(global_position.direction_to(body.global_position) * knockback_strength)
-				
+			if has_status_effect(CharEntity.StatusEffect.DEATH_BRINGER):
+				body.damage(999999999999)
 			body.damage(atk)
 
 func has_item(item: DungeonItems.Items) -> bool:
@@ -336,7 +430,7 @@ func use_item(index: int):
 	DungeonItems.use_item(item, self)
 			
 	if Globals.player_ui && item != -1:
-		item_slots = Globals.player_ui.get_node("PlayerUI/ItemSlots")
+		item_slots = Globals.player_ui.get_node("ItemSlots")
 		item_slots.get_children()[index].texture_normal = DungeonItems.empty_item_slot_texture
 		
 	inventory[index] = -1
@@ -346,8 +440,8 @@ func add_item(item: DungeonItems.Items):
 	if open_index != -1:
 		inventory[open_index] = item
 		if Globals.player_ui:
-			item_slots = Globals.player_ui.get_node("PlayerUI/ItemSlots")
-			item_slots.get_children()[open_index].texture_normal = DungeonItems.get_item_texture(item)
+			item_slots = Globals.player_ui.get_node("ItemSlots")
+			item_slots.get_children()[open_index].texture_normal = DungeonItems.get_item_texture(item, true)
 	Globals.inventory = inventory
 	
 func is_inventory_full() -> bool:
@@ -356,28 +450,61 @@ func is_inventory_full() -> bool:
 func _on_got_hit(hp: Variant) -> void:
 	set_collision_layer_value(3, false) # let pass through enemies
 	set_collision_mask_value(3, false) # let pass through enemies
-	$sprite.material.set_shader_parameter("enabled", true)
+	current_sprite.material.set_shader_parameter("enabled", true)
+	Sounds.play_oof(global_position)
+	
 
 func _on_inv_end() -> void:
 	set_collision_layer_value(3, true)
 	set_collision_mask_value(3, true)
-	$sprite.material.set_shader_parameter("enabled", false)
+	current_sprite.material.set_shader_parameter("enabled", false)
+	dmg_timer.wait_time = 1.0
 
 
 func _on_died() -> void:
-	Globals.player_gems = 0
-	Globals.player_current_hp = max_hp
-	Globals.current_level = 0
-	Globals.game_over()
+	if Persistant.is_gacha_item_equipped(Gacha.GachaItems.ExtraLife) && !Globals.extra_life_used:
+		var inv_curse_percentage: float = 1.0 - (min(gems, curse_cap) as float / curse_cap as float)
+		hp = round(hp_min + inv_curse_percentage * (max_hp - hp_min))
+		dmg_timer.start(7.0)
+		Sounds.play_yippie(global_position)
+		Globals.extra_life_used = true
+	else:
+		Globals.player_gems = 0
+		Globals.player_current_hp = max_hp
+		Globals.game_over()
+
 
 
 func _on_fell_into_hole() -> void:
 	damage(5)
 	rotation = 0
 	scale = default_scale
+	
+	if has_status_effect(StatusEffect.TINY):
+		scale = default_scale * 0.40
+		
 	global_position = room_respawn_point
 	falling_into_hole = false
 	
 	$Camera2D.global_position = $Camera2D.get_screen_center_position()
+	cam_speed_multiply = 1.6
 	should_change_screen_target = true
 	screen_change_cam_target_set = true
+
+
+func _on_status_effect_cleared(status_effect: Variant) -> void:
+	if status_effect == StatusEffect.SLOW ||  status_effect == StatusEffect.STUN:
+		if Persistant.is_gacha_item_equipped(Gacha.GachaItems.RunningShoes):
+			speed_multiply = 1.3
+
+
+func _on_got_healed(hp: Variant) -> void:
+	var inv_curse_percentage: float = 1.0 - (min(gems, curse_cap) as float / curse_cap as float)
+	var curse_hp = hp_min + inv_curse_percentage * (max_hp - hp_min)
+	if hp > curse_hp: # cap
+		hp = round(curse_hp)
+
+
+func _on_timer_timeout() -> void:
+	$shadow.flip_h = !$shadow.flip_h
+	$shadow.flip_v = !$shadow.flip_v

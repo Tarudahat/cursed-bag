@@ -1,7 +1,30 @@
 [gd_scene format=3 uid="uid://ct6haqfsxf5w0"]
 
-[ext_resource type="Texture2D" uid="uid://bl63drgpe423w" path="res://icon.svg" id="1_6xeel"]
 [ext_resource type="Script" uid="uid://d3tvbyerqpsfh" path="res://entities/explosion_area.gd" id="1_nq33f"]
+[ext_resource type="Texture2D" uid="uid://chuejbpksfc0s" path="res://assets/enemy/boom01.png" id="2_ey41n"]
+[ext_resource type="Texture2D" uid="uid://dlbalomxs4730" path="res://assets/enemy/boom02.png" id="3_m73c4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t14np"]
+atlas = ExtResource("2_ey41n")
+region = Rect2(0, 0, 950, 730)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtate"]
+atlas = ExtResource("3_m73c4")
+region = Rect2(0, 0, 950, 730)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kflgy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t14np")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtate")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6xeel"]
 radius = 110.01818
@@ -11,34 +34,22 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/path = NodePath("Sprite2D:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.7853982]
+"values": [Vector2(0.4, 0.4)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/path = NodePath("CollisionShape2D:shape:radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1.5, 1.5)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("CollisionShape2D:shape:radius")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -51,38 +62,26 @@ length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/path = NodePath("Sprite2D:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.16666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.7853982, 1.5707963267948966]
+"values": [Vector2(0.4, 0.4), Vector2(0.7, 0.7)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/path = NodePath("CollisionShape2D:shape:radius")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.16666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(2.8, 2.8)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("CollisionShape2D:shape:radius")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.16666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [70.0, 135.0]
+"values": [70.0, 220.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ey41n"]
@@ -96,12 +95,11 @@ collision_layer = 0
 collision_mask = 150
 script = ExtResource("1_nq33f")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1360206029]
-modulate = Color(0.9843137, 0.5058824, 0.6784314, 0.7176471)
-self_modulate = Color(0.94509804, 0.5372549, 0, 0.64705884)
-rotation = 0.7853982
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("1_6xeel")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2123897779]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_kflgy")
+autoplay = "default"
+frame_progress = 0.40361258
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1174575999]
 shape = SubResource("CircleShape2D_6xeel")

@@ -6,7 +6,12 @@
 script = ExtResource("1_cudqb")
 
 [node name="Timer" type="Timer" parent="." unique_id=1891144728]
-wait_time = 1.5
+wait_time = 1.2
 one_shot = true
+autostart = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=1915431256]
+wait_time = 6.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

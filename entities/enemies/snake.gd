@@ -13,8 +13,9 @@ func _ready() -> void:
 	next_wander_target()
 	target_rot = rotation + get_angle_to(wander_target)
 	speed = 400
-	$BiteTimer.wait_time = 0.0
+	$BiteTimer.wait_time = 0.0000001
 	$CloseRange/CollisionShape2D.disabled = true
+	$AnimatedSprite2D.material.set_shader_parameter("enabled", false)
 
 func _physics_process(delta: float) -> void:
 	var speed_bonus: float = 1.0
@@ -47,11 +48,12 @@ func _physics_process(delta: float) -> void:
 func _on_far_range_body_entered(body: Node2D) -> void:
 	if body is Player:
 		is_agro = true
+		Sounds.play_sss(global_position)
 
 func _on_far_range_body_exited(body: Node2D) -> void:
 	if body is Player:
 		is_agro = false
-		$BiteTimer.wait_time = 0.0
+		$BiteTimer.wait_time = 0.000001
 
 func _on_wander_timer_timeout() -> void:
 	if !is_agro:
@@ -59,20 +61,25 @@ func _on_wander_timer_timeout() -> void:
 
 func _on_bite_timer_timeout() -> void:
 	if is_agro:
-		$CloseRange/CollisionShape2D.disabled = false
 		$AnimatedSprite2D.play("bite")
 
 func _on_close_range_body_entered(body: Node2D) -> void:
-	if body is CharEntity:
-		if body is Player:
-			print(body.name)
-		body.damage(dmg)
-		body.apply_status_effect(StatusEffect.POISON)
+	if body != self && body is CharEntity:
 		body.knockback(global_position.direction_to(body.global_position) * knockback_strength)
-	
+		body.damage(dmg)
+		body.apply_status_effect(StatusEffect.POISON, 10.0, 2.0) #poison 10s, tick every 2s
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if $AnimatedSprite2D.animation == "bite":
-		$CloseRange/CollisionShape2D.disabled = true
+		$CloseRange/CollisionShape2D.disabled = false
 		$AnimatedSprite2D.play("default")
+
+func _on_got_hit(_hp) -> void:
+	$AnimatedSprite2D.material.set_shader_parameter("enabled", true)
+
+func _on_inv_end() -> void:
+	$AnimatedSprite2D.material.set_shader_parameter("enabled", false)
+
+func _on_animated_sprite_2d_animation_looped() -> void:
+	$CloseRange/CollisionShape2D.disabled = true

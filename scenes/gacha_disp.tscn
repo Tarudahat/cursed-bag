@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://co8vexqwp83wa"]
+
+[ext_resource type="Texture2D" uid="uid://b8ka3qtgxl1it" path="res://assets/UI/carousel_01/char_02.png" id="1_j3kmp"]
+[ext_resource type="Script" uid="uid://b08agckshrx01" path="res://scenes/gacha_item_display.gd" id="2_se53i"]
+
+[node name="TextureRect" type="TextureRect" unique_id=2044720649]
+offset_left = 834.0849
+offset_top = 476.3973
+offset_right = 1234.085
+offset_bottom = 876.39734
+rotation = 0.28089535
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_j3kmp")
+script = ExtResource("2_se53i")

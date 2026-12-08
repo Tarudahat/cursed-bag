@@ -50,6 +50,9 @@ func perform_jump_attack():
 	if t >= 0.88 && player_inside_range:
 		Globals.player_node.damage(DMG[0])
 		
+	if t>=0.9:
+		Sounds.play_slime(global_position)
+	
 
 func perform_dash_attack(delta):
 	if !done_dashing:
@@ -108,6 +111,8 @@ func _on_start_think() -> void:
 
 	attack_stage_durations = attack_stage_durations_per_attack[current_atk_id]
 	current_atk_stage = attack_stage.THINK
+	if done_dashing:
+		Sounds.play_slime(global_position)
 	done_dashing = false
 	atk_stage_timer.start()
 
@@ -120,15 +125,16 @@ func _on_start_windup(atk_id: int) -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	$AnimationPlayer.speed_scale = 1.0
 	if anim_name.contains("windup_"):
+			Sounds.play_slime(global_position)
 			$AnimationPlayer.play("atk_" + str(current_atk_id))
 			$AnimationPlayer.speed_scale = $AnimationPlayer.get_animation("atk_" + str(current_atk_id)).length / attack_stage_durations[attack_stage.ATTACK]
 
 
-func _on_got_hit(hp, val) -> void:
-	$Sprite2D.material.set_shader_parameter("enabled", true)
+func _on_got_hit(hp) -> void:
+	material.set_shader_parameter("enabled", true)
 
 func _on_inv_end() -> void:
-	$Sprite2D.material.set_shader_parameter("enabled", false)
+	material.set_shader_parameter("enabled", false)
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -139,3 +145,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body is Player:
 		player_inside_range = false
+
+
+func _on_timer_timeout() -> void:
+	$Shadow.flip_h = !$Shadow.flip_h
+	$Shadow.flip_v = !$Shadow.flip_v

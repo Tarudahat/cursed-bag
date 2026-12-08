@@ -1,57 +1,151 @@
 [gd_scene format=3 uid="uid://cdu46wmdyg1pg"]
 
 [ext_resource type="Script" uid="uid://db16yypisepxx" path="res://scenes/gacha_machine.gd" id="1_im7vv"]
-[ext_resource type="Texture2D" uid="uid://lgvj7uuewtk5" path="res://assets/items/dia1.png" id="2_im7vv"]
+[ext_resource type="Texture2D" uid="uid://daj3vcqylt27" path="res://assets/UI/gacha_fg.png" id="3_erh2q"]
+[ext_resource type="Texture2D" uid="uid://5md0t4ferksp" path="res://assets/UI/g_nobb.png" id="3_q282u"]
+[ext_resource type="Texture2D" uid="uid://bh2weu4w4eqda" path="res://assets/UI/gacha_bg.png" id="3_wb0ag"]
+[ext_resource type="Texture2D" uid="uid://cbguaoe5r8fnl" path="res://assets/UI/back_btn.png" id="4_b05jp"]
+[ext_resource type="SpriteFrames" uid="uid://dlo6usosdxxh3" path="res://assets/gem_sprite_anim.tres" id="5_1psg4"]
+[ext_resource type="FontFile" uid="uid://bp850dd4q0755" path="res://assets/nums.otf" id="6_1psg4"]
+[ext_resource type="Texture2D" uid="uid://cv6g0xtqqyuul" path="res://assets/UI/cursed_bag.png" id="7_lwi8e"]
+[ext_resource type="SpriteFrames" uid="uid://i6kd6ihl60xu" path="res://assets/curse_squigle.tres" id="9_i3ycy"]
+[ext_resource type="Texture2D" uid="uid://cle6ayv0pg3r3" path="res://assets/gacha01.png" id="10_3in4s"]
+[ext_resource type="PackedScene" uid="uid://co8vexqwp83wa" path="res://scenes/gacha_disp.tscn" id="11_4wrjd"]
+[ext_resource type="Texture2D" uid="uid://vm1rerp5aou0" path="res://assets/UI/item_get.png" id="12_airv5"]
+[ext_resource type="Texture2D" uid="uid://b7tkc0t7u8ydo" path="res://assets/UI/no_gems.png" id="13_8fy7n"]
+[ext_resource type="Texture2D" uid="uid://8hyv211mya1e" path="res://assets/UI/sold_out.png" id="14_g3tl2"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebv5y"]
+[sub_resource type="Theme" id="Theme_lwi8e"]
+default_base_scale = 60.0
+default_font = ExtResource("6_1psg4")
+default_font_size = 60
+
+[sub_resource type="Theme" id="Theme_b05jp"]
+default_base_scale = 70.0
+default_font = ExtResource("6_1psg4")
+default_font_size = 70
+
+[sub_resource type="Animation" id="Animation_4wrjd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect3:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect3:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("NoGem:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_8fy7n"]
+resource_name = "no_gem"
+length = 2.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NoGem:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_3in4s"]
+resource_name = "play_party"
+length = 1.8333334
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect3:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.41, 0.87, 1.35, 1.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect3:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4wrjd"]
+_data = {
+&"RESET": SubResource("Animation_4wrjd"),
+&"no_gem": SubResource("Animation_8fy7n"),
+&"play_party": SubResource("Animation_3in4s")
+}
 
 [node name="GachaMachineScene" type="Node2D" unique_id=577216753]
 script = ExtResource("1_im7vv")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1850299593]
+offset_left = -960.0
+offset_top = -600.0
+offset_right = 960.0
+offset_bottom = 600.0
+texture = ExtResource("3_wb0ag")
 
 [node name="gachamachine" type="StaticBody2D" parent="." unique_id=1393747304]
 position = Vector2(0, -184)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="gachamachine" unique_id=584696044]
-position = Vector2(0, -41)
+position = Vector2(-40, 120)
 scale = Vector2(1.8, 1.8)
-polygon = PackedVector2Array(-48.888893, -208.33334, 44.444447, -208.33334, 128.8889, -177.22223, 168.8889, -132.7778, 191.11111, -53.33333, 191.11111, 44.44445, 160, 128, 128, 160, 71.111115, 178.33334, 7.0079346, 300.44617, -74.99999, 380.62494, -174.99998, 380.62494, -174.99998, 290.62497, -49.999996, 200.62497, -71.111115, 178.33334, -128, 160, -128, 160, -168, 128, -192, 64, -192, -40, -173.33334, -128.33334, -124.44445, -177.22223, -48.888893, -208.33334, -88.88889, -337.22223, -346.6667, -61.666664, -168, 200, -204.99998, 425.62494, 24.999998, 405.62494, 192, 200, 377.7778, -43.888893, 111.111115, -332.7778, -88.88889, -337.22223)
+polygon = PackedVector2Array(-48.888893, -217.77779, 44.444447, -217.77779, 128.8889, -177.22223, 177.77779, -133.33334, 213.33334, -57.77778, 208.8889, 44.444447, 160, 128, 128, 160, 75.55556, 195.55556, 8.888889, 195.55556, -75.555565, 191.11111, -111.11112, 168.8889, -168, 128, -208.88889, 57.77778, -222.22223, -44.444443, -195.55556, -124.44444, -137.77777, -177.77779, -48.888893, -217.77779, -111.11112, -573.3334, -351.1111, -346.6667, -324.44446, 400, -204.99998, 425.62494, 24.999998, 405.62494, 377.7778, 386.6667, 404.44446, -315.55554, 168.8889, -560.00006, -106.66668, -564.44446)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=477968106]
 
-[node name="Button" type="Button" parent="." unique_id=696854064]
-offset_left = 104.0
-offset_top = 248.0
-offset_right = 153.0
-offset_bottom = 279.0
-scale = Vector2(5.356189, 3.4047093)
-text = "ROLL"
-
-[node name="Label" type="Label" parent="Button" unique_id=1057069213]
-layout_mode = 0
-offset_left = 10.455196
-offset_top = 32.895615
-offset_right = 50.455196
-offset_bottom = 55.895615
-text = "150"
-
-[node name="Button2" type="Button" parent="." unique_id=1445793309]
-offset_left = -824.0
-offset_top = 392.0
-offset_right = -774.0
-offset_bottom = 423.0
-scale = Vector2(5.356189, 3.4047093)
-text = "BACK"
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=358175016]
-position = Vector2(0, 136)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1214040423]
-position = Vector2(4.7683716e-07, -7.9999995)
-scale = Vector2(27.280003, 1)
-shape = SubResource("RectangleShape2D_ebv5y")
-
 [node name="GachaBalls" type="Node2D" parent="." unique_id=2089207003]
 position = Vector2(0, -312)
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=850171315]
+z_index = 5
+offset_left = -1003.0
+offset_top = -746.0
+offset_right = 917.0
+offset_bottom = 454.0
+texture = ExtResource("3_erh2q")
 
 [node name="rumbling_timer" type="Timer" parent="." unique_id=1497492224]
 wait_time = 3.5
@@ -64,28 +158,187 @@ position = Vector2(-32, 224)
 wait_time = 0.7
 one_shot = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=887405768]
-position = Vector2(-896, -552)
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=888269444]
+position = Vector2(552, -80)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_im7vv")
-
-[node name="Label" type="Label" parent="Sprite2D" unique_id=1928357872]
-offset_left = 127.99999
-offset_top = -63.999996
-offset_right = 168.0
-offset_bottom = -40.999996
-scale = Vector2(6.038235, 6.038235)
-text = "300"
+sprite_frames = ExtResource("5_1psg4")
+autoplay = "default"
 
 [node name="Label" type="Label" parent="." unique_id=798956204]
-offset_left = -464.00003
-offset_top = 456.0
-offset_right = -392.00003
-offset_bottom = 479.0
+offset_left = -184.00003
+offset_top = -960.0
+offset_right = -112.00003
+offset_bottom = -937.0
 scale = Vector2(5.6749, 5.6749)
 text = "ITEM GET"
 
-[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
-[connection signal="button_up" from="Button2" to="." method="_on_button_2_button_up"]
+[node name="Label2" type="Label" parent="." unique_id=833501103]
+modulate = Color(0.14901961, 0.18431373, 0.21960784, 0.8509804)
+z_index = 6
+offset_left = -240.0
+offset_top = 232.0
+offset_right = -132.0
+offset_bottom = 301.0
+theme = SubResource("Theme_lwi8e")
+text = "150"
+
+[node name="curr_gems" type="Label" parent="." unique_id=1928357872]
+modulate = Color(0.14901961, 0.18431373, 0.21960784, 0.8509804)
+offset_left = 616.0
+offset_top = -112.0
+offset_right = 727.0
+offset_bottom = -43.0
+theme = SubResource("Theme_b05jp")
+
+[node name="Button" type="TextureButton" parent="." unique_id=2059885339]
+offset_left = -80.0
+offset_top = 280.0
+offset_right = -45.647213
+offset_bottom = 334.0428
+
+[node name="TextureRect" type="TextureRect" parent="Button" unique_id=642779636]
+z_index = 6
+layout_mode = 0
+offset_left = -64.0
+offset_top = -88.0
+offset_right = 286.0
+offset_bottom = 262.0
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(151.11111, 173.33337)
+texture = ExtResource("3_q282u")
+
+[node name="Button2" type="TextureButton" parent="." unique_id=1456713867]
+offset_left = -912.0
+offset_top = 288.0
+offset_right = -488.0
+offset_bottom = 568.0
+
+[node name="TextureRect" type="TextureRect" parent="Button2" unique_id=1736100924]
+layout_mode = 0
+offset_left = -104.0
+offset_top = -56.0
+offset_right = 546.0
+offset_bottom = 294.0
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(293.33325, 173.33334)
+texture = ExtResource("4_b05jp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=643633498]
+position = Vector2(576.00006, -416.00003)
+scale = Vector2(-0.45, 0.45)
+sprite_frames = ExtResource("9_i3ycy")
+autoplay = "default"
+
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="." unique_id=1206239328]
+position = Vector2(648.00006, -544)
+rotation = 0.8132925
+scale = Vector2(-0.45, 0.45)
+sprite_frames = ExtResource("9_i3ycy")
+autoplay = "default"
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="." unique_id=1421110615]
+position = Vector2(610.00006, -284.5423)
+rotation = -0.62896234
+scale = Vector2(-0.45, 0.45)
+sprite_frames = ExtResource("9_i3ycy")
+autoplay = "default"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=2081030367]
+position = Vector2(952, -304.00006)
+rotation = 0.6108948
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("9_i3ycy")
+autoplay = "default"
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="." unique_id=935917731]
+position = Vector2(800.0001, -224.00002)
+rotation = 1.4410374
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("9_i3ycy")
+autoplay = "default"
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=424974919]
+position = Vector2(768, -416)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("7_lwi8e")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=37836198]
+offset_left = 624.0
+offset_top = -552.0
+offset_right = 920.0
+offset_bottom = -272.0
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=976150737]
+visible = false
+z_index = 999
+offset_left = -935.0
+offset_top = -595.99994
+offset_right = 985.0
+offset_bottom = 604.00006
+rotation = -0.36372894
+pivot_offset = Vector2(916, 621)
+texture = ExtResource("10_3in4s")
+
+[node name="TextureRect" parent="TextureRect3" unique_id=2044720649 instance=ExtResource("11_4wrjd")]
+layout_mode = 0
+offset_left = 831.3659
+offset_top = 458.24225
+offset_right = 1231.3662
+offset_bottom = 858.24225
+rotation = 0.23333491
+scale = Vector2(0.55, 0.55)
+
+[node name="TextureRect2" type="TextureRect" parent="TextureRect3" unique_id=1807068954]
+layout_mode = 0
+offset_left = 621.14844
+offset_top = 271.21912
+offset_right = 1221.1486
+offset_bottom = 571.2193
+rotation = -0.081947714
+scale = Vector2(0.67, 0.67)
+pivot_offset = Vector2(296.6132, 123.8884)
+texture = ExtResource("12_airv5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1503845365]
+libraries/ = SubResource("AnimationLibrary_4wrjd")
+autoplay = &"RESET"
+speed_scale = 0.7
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=184422433]
+position = Vector2(927, 570)
+current = true
+
+[node name="NoGem" type="TextureRect" parent="." unique_id=1554508859]
+visible = false
+z_index = 4096
+offset_left = -269.0
+offset_top = -199.0
+offset_right = 414.0
+offset_bottom = 164.0
+rotation = -0.050822653
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("13_8fy7n")
+
+[node name="Timer" type="Timer" parent="." unique_id=166197563]
+autostart = true
+
+[node name="SoldOut" type="TextureRect" parent="." unique_id=1917403121]
+offset_left = -284.0
+offset_top = -122.00001
+offset_right = 616.0
+offset_bottom = 478.0
+rotation = -0.15220112
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("14_g3tl2")
+
 [connection signal="timeout" from="rumbling_timer" to="." method="_on_rumbling_timer_timeout"]
 [connection signal="timeout" from="waitabit" to="." method="_on_waitabit_timeout"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="button_up" from="Button2" to="." method="_on_button_2_button_up"]
+[connection signal="mouse_entered" from="Button2" to="." method="_on_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="Button2" to="." method="_on_button_2_mouse_exited"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

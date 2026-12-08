@@ -2,12 +2,40 @@
 
 [ext_resource type="Script" uid="uid://c1b772huynfyw" path="res://entities/player/player_ui.gd" id="1_35srt"]
 [ext_resource type="Texture2D" uid="uid://yakrueyq25s" path="res://assets/items/heart2.png" id="2_cqkum"]
+[ext_resource type="FontFile" uid="uid://bp850dd4q0755" path="res://assets/nums.otf" id="3_2wed8"]
 [ext_resource type="Texture2D" uid="uid://bdfmu0bikou5x" path="res://assets/items/dia2.png" id="3_iamc5"]
 [ext_resource type="Texture2D" uid="uid://b64o5f027h2al" path="res://assets/UI/empty_curse.png" id="4_wq7df"]
 [ext_resource type="Texture2D" uid="uid://dvfc3oxu7oxnv" path="res://assets/UI/full_curse.png" id="5_61xvw"]
 [ext_resource type="PackedScene" uid="uid://dhijonbin4m85" path="res://entities/player/minimap.tscn" id="6_35srt"]
-[ext_resource type="Texture2D" uid="uid://bl63drgpe423w" path="res://icon.svg" id="7_ddkst"]
-[ext_resource type="Texture2D" uid="uid://cvcfsu8uxcevf" path="res://assets/UI/textbox.png" id="8_y4a7i"]
+[ext_resource type="Texture2D" uid="uid://cy7ghppvcxhp2" path="res://assets/UI/curse_25_off.png" id="7_05x72"]
+[ext_resource type="Texture2D" uid="uid://bm7asr8e8uah1" path="res://assets/UI/curse_25_on.png" id="8_a3b6p"]
+[ext_resource type="Texture2D" uid="uid://b2ovckd6x7fj6" path="res://assets/enemy/boss/boss_bar_empty.png" id="8_n114b"]
+[ext_resource type="Texture2D" uid="uid://w46gxb6civtg" path="res://assets/enemy/boss/boss_bar_full.png" id="9_mjfut"]
+[ext_resource type="Texture2D" uid="uid://biyck5swhgh5i" path="res://assets/UI/curse_40_off.png" id="9_w4bdl"]
+[ext_resource type="Texture2D" uid="uid://bcqv0bhxg0be1" path="res://assets/UI/menu.png" id="10_7jwoe"]
+[ext_resource type="Texture2D" uid="uid://c25w1audq4vjt" path="res://assets/UI/curse_40_on.png" id="10_55nup"]
+[ext_resource type="Texture2D" uid="uid://csnbmpsblsmkq" path="res://assets/UI/tool_select.png" id="10_x6ghj"]
+[ext_resource type="Texture2D" uid="uid://b02r484qu12tm" path="res://assets/UI/curse_40_spear_off.png" id="11_55nup"]
+[ext_resource type="Texture2D" uid="uid://g8eod28r2b4j" path="res://assets/UI/continue.png" id="11_l40ik"]
+[ext_resource type="Texture2D" uid="uid://bvkslx4qs4ru7" path="res://assets/UI/curse_75_off.png" id="11_w4bdl"]
+[ext_resource type="Texture2D" uid="uid://dde72lad1h7iy" path="res://assets/UI/curse_75_on.png" id="12_55nup"]
+[ext_resource type="Texture2D" uid="uid://b16dt3ikmp0f" path="res://assets/UI/curse_40_spear_on.png" id="12_gdcc3"]
+[ext_resource type="Texture2D" uid="uid://cefrjrsjnyalv" path="res://assets/UI/options_btn.png" id="12_k3tlg"]
+[ext_resource type="Texture2D" uid="uid://cg4lq10xuadaw" path="res://assets/UI/curse_40_gun_off.png" id="13_hlgq4"]
+[ext_resource type="Texture2D" uid="uid://c7xl2xvwcdewq" path="res://assets/UI/titlescreen_btn.png" id="13_sdp2q"]
+[ext_resource type="Texture2D" uid="uid://c4w55b0ju1bhf" path="res://assets/UI/curse_40_gun_on.png" id="14_2cs8a"]
+[ext_resource type="Texture2D" uid="uid://ebnqsqh316bp" path="res://assets/UI/curse_max_off.png" id="15_ohm5n"]
+[ext_resource type="Texture2D" uid="uid://0i657vxetcop" path="res://assets/UI/curse_max_on.png" id="16_pipc8"]
+[ext_resource type="Texture2D" uid="uid://be4smy3487gfw" path="res://assets/UI/shop_prompts/BOUNCE_POT.png" id="22_vfrtq"]
+[ext_resource type="Texture2D" uid="uid://dhafevwax7tln" path="res://assets/UI/item_btn_1.png" id="23_nbck8"]
+[ext_resource type="Texture2D" uid="uid://ohkv0llt4qpo" path="res://assets/UI/shop_prompt_btn_bg.png" id="24_2cs8a"]
+[ext_resource type="Texture2D" uid="uid://dfwi3c5u16f1v" path="res://assets/UI/buy_btn.png" id="24_vfrtq"]
+[ext_resource type="Texture2D" uid="uid://cqns6iwnqjno8" path="res://assets/UI/item_btn_2.png" id="24_wnpbf"]
+[ext_resource type="Texture2D" uid="uid://7levwa81m27d" path="res://assets/UI/item_btn_3.png" id="25_hlgq4"]
+[ext_resource type="Texture2D" uid="uid://el4nqqmjy2xw" path="res://assets/UI/back_btn_small.png" id="25_vfrtq"]
+[ext_resource type="PackedScene" uid="uid://835v8i542wfl" path="res://scenes/loadout_display.tscn" id="25_vkwmj"]
+[ext_resource type="Texture2D" uid="uid://b7tkc0t7u8ydo" path="res://assets/UI/no_gems.png" id="35_hc5ud"]
+[ext_resource type="Texture2D" uid="uid://dpn7vqvbki22x" path="res://assets/UI/no_space.png" id="36_yccy2"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0i614"]
 load_path = "res://.godot/imported/heart1.png-05ac3a86e8a3c940d810b4634b9c5e53.ctex"
@@ -19,6 +47,11 @@ frame_0/texture = SubResource("CompressedTexture2D_0i614")
 frame_1/texture = ExtResource("2_cqkum")
 frame_1/duration = 1.0
 
+[sub_resource type="Theme" id="Theme_7jwoe"]
+default_base_scale = 100.0
+default_font = ExtResource("3_2wed8")
+default_font_size = 120
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kdgjc"]
 load_path = "res://.godot/imported/dia1.png-20e6890d78c94a2b69599aedb01f25d7.ctex"
 
@@ -29,11 +62,165 @@ frame_0/texture = SubResource("CompressedTexture2D_kdgjc")
 frame_1/texture = ExtResource("3_iamc5")
 frame_1/duration = 1.0
 
+[sub_resource type="Theme" id="Theme_l40ik"]
+default_base_scale = 100.0
+default_font = ExtResource("3_2wed8")
+default_font_size = 120
+
+[sub_resource type="Theme" id="Theme_vfrtq"]
+default_base_scale = 90.0
+default_font = ExtResource("3_2wed8")
+default_font_size = 90
+
+[sub_resource type="Theme" id="Theme_vkwmj"]
+default_base_scale = 80.0
+default_font = ExtResource("3_2wed8")
+default_font_size = 80
+
+[sub_resource type="Gradient" id="Gradient_vfrtq"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.06469647, 0.06469655, 0.0646965, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hc5ud"]
+gradient = SubResource("Gradient_vfrtq")
+
+[sub_resource type="Animation" id="Animation_vfrtq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerUI/TextureRect:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerUI/NoGem:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerUI/NoSpace:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_hc5ud"]
+resource_name = "fade_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerUI/TextureRect:modulate:a")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 3.6050022),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_yccy2"]
+resource_name = "fade_out"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerUI/TextureRect:modulate:a")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(3.6050022, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_dinqb"]
+resource_name = "show_no_gem"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerUI/NoGem:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 1.94),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_5khfd"]
+resource_name = "show_no_space"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerUI/NoSpace:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 1.92),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_qp6kn"]
+resource_name = "wait"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerUI/TextureRect:modulate:a")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.033333335, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qp6kn"]
+_data = {
+&"RESET": SubResource("Animation_vfrtq"),
+&"fade_in": SubResource("Animation_hc5ud"),
+&"fade_out": SubResource("Animation_yccy2"),
+&"show_no_gem": SubResource("Animation_dinqb"),
+&"show_no_space": SubResource("Animation_5khfd"),
+&"wait": SubResource("Animation_qp6kn")
+}
+
 [node name="CanvasLayerUI" type="CanvasLayer" unique_id=605686335]
+process_mode = 3
 scale = Vector2(0.67, 0.67)
 transform = Transform2D(0.67, 0, 0, 0.67, 0, 0)
 
 [node name="PlayerUI" type="Control" parent="." unique_id=1247886930]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 0
 offset_left = 382.08957
@@ -43,114 +230,418 @@ script = ExtResource("1_35srt")
 metadata/_edit_use_anchors_ = true
 
 [node name="PanelContainer" type="HBoxContainer" parent="PlayerUI" unique_id=1100230510]
-layout_mode = 1
-offset_left = -358.0
-offset_top = 16.0
-offset_right = -238.0
-offset_bottom = 56.0
-scale = Vector2(3.745477, 3.745477)
+layout_mode = 0
+offset_left = -358.20892
+offset_top = 4.477611
+offset_right = 767.5905
+offset_bottom = 239.47762
+scale = Vector2(0.7, 0.7)
 
 [node name="TextureRect" type="TextureRect" parent="PlayerUI/PanelContainer" unique_id=185697854]
 layout_mode = 2
+size_flags_horizontal = 0
 texture = SubResource("AnimatedTexture_i623q")
-expand_mode = 2
 
 [node name="HP_BAR" type="Label" parent="PlayerUI/PanelContainer" unique_id=220354497]
 modulate = Color(1, 0.30980393, 0.80784315, 1)
 z_index = 4096
 layout_mode = 2
+theme = SubResource("Theme_7jwoe")
 text = "HP: "
 
-[node name="TextureRect2" type="TextureRect" parent="PlayerUI/PanelContainer" unique_id=980835945]
+[node name="PanelContainer2" type="HBoxContainer" parent="PlayerUI" unique_id=1742955842]
+layout_mode = 0
+offset_left = 143.28339
+offset_top = 4.477611
+offset_right = 1269.0828
+offset_bottom = 239.47762
+scale = Vector2(0.7, 0.7)
+
+[node name="TextureRect2" type="TextureRect" parent="PlayerUI/PanelContainer2" unique_id=277090182]
 layout_mode = 2
+size_flags_horizontal = 8
 texture = SubResource("AnimatedTexture_tjdhl")
 expand_mode = 2
 
-[node name="GEM_BAR" type="Label" parent="PlayerUI/PanelContainer" unique_id=935583263]
+[node name="GEM_BAR" type="Label" parent="PlayerUI/PanelContainer2" unique_id=283856581]
 modulate = Color(0.30980393, 0.65882355, 1, 1)
 z_index = 4096
 layout_mode = 2
+theme = SubResource("Theme_l40ik")
 text = "GEMS:"
 
 [node name="curbar" type="TextureProgressBar" parent="PlayerUI" unique_id=718704234]
 layout_mode = 0
-offset_left = 167.16412
-offset_top = 167.16418
-offset_right = 560.1641
-offset_bottom = 920.1642
-rotation = 1.5707964
+offset_left = -358.20892
+offset_top = 179.10443
+offset_right = 541.7911
+offset_bottom = 932.10443
 scale = Vector2(0.6799927, 0.6799927)
-fill_mode = 3
 texture_under = ExtResource("4_wq7df")
 texture_progress = ExtResource("5_61xvw")
 
+[node name="Sword25" type="Node2D" parent="PlayerUI/curbar" unique_id=990818495]
+visible = false
+position = Vector2(-17.559452, 4.3898315)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerUI/curbar/Sword25" unique_id=1261063009]
+position = Vector2(210.71333, 263.39185)
+texture = ExtResource("7_05x72")
+
+[node name="Sprite2D2" type="Sprite2D" parent="PlayerUI/curbar/Sword25" unique_id=1619252176]
+visible = false
+position = Vector2(210.71333, 263.39185)
+texture = ExtResource("8_a3b6p")
+
+[node name="Sword40" type="Node2D" parent="PlayerUI/curbar" unique_id=1951645247]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerUI/curbar/Sword40" unique_id=2037025969]
+position = Vector2(386.30783, 263.39185)
+texture = ExtResource("9_w4bdl")
+
+[node name="Sprite2D2" type="Sprite2D" parent="PlayerUI/curbar/Sword40" unique_id=593828894]
+visible = false
+position = Vector2(386.30783, 263.39185)
+texture = ExtResource("10_55nup")
+
+[node name="Spear40" type="Node2D" parent="PlayerUI/curbar" unique_id=1102706955]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerUI/curbar/Spear40" unique_id=582325357]
+position = Vector2(386.30783, 263.39185)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_55nup")
+
+[node name="Sprite2D2" type="Sprite2D" parent="PlayerUI/curbar/Spear40" unique_id=55571491]
+visible = false
+position = Vector2(392.89264, 265.5868)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_gdcc3")
+
+[node name="Gun40" type="Node2D" parent="PlayerUI/curbar" unique_id=655030094]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerUI/curbar/Gun40" unique_id=801127828]
+position = Vector2(386.30783, 263.39185)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("13_hlgq4")
+
+[node name="Sprite2D2" type="Sprite2D" parent="PlayerUI/curbar/Gun40" unique_id=1566552300]
+visible = false
+position = Vector2(392.89264, 265.5868)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("14_2cs8a")
+
+[node name="_70" type="Node2D" parent="PlayerUI/curbar" unique_id=611148002]
+position = Vector2(241.44244, 4.3898315)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerUI/curbar/_70" unique_id=772871702]
+position = Vector2(386.30783, 263.39185)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_w4bdl")
+
+[node name="Sprite2D2" type="Sprite2D" parent="PlayerUI/curbar/_70" unique_id=1338626826]
+visible = false
+position = Vector2(386.30774, 265.5868)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_55nup")
+
+[node name="Max" type="Node2D" parent="PlayerUI/curbar" unique_id=2119416032]
+position = Vector2(241.44244, 4.3898315)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerUI/curbar/Max" unique_id=1799102070]
+position = Vector2(763.8357, 92.187195)
+texture = ExtResource("15_ohm5n")
+
+[node name="Sprite2D2" type="Sprite2D" parent="PlayerUI/curbar/Max" unique_id=1578549869]
+visible = false
+position = Vector2(763.8357, 92.187195)
+texture = ExtResource("16_pipc8")
+
 [node name="minimap" parent="PlayerUI" unique_id=137579781 instance=ExtResource("6_35srt")]
-modulate = Color(1, 1, 1, 0.536)
-position = Vector2(1743.2834, 59.701538)
-scale = Vector2(3, 3)
+modulate = Color(1, 1, 1, 0.8392157)
+clip_children = 2
+position = Vector2(1767.1646, 35.820953)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 [node name="BossBar" type="TextureProgressBar" parent="PlayerUI" unique_id=549631370]
 layout_mode = 0
-offset_left = 408.0
-offset_top = 38.999985
-offset_right = 536.0
-offset_bottom = 166.99998
-scale = Vector2(8.819362, 0.6655925)
-texture_under = ExtResource("7_ddkst")
-texture_progress = ExtResource("7_ddkst")
-tint_under = Color(0, 0, 0, 1)
-tint_progress = Color(12.8605, 0.042388093, 10.238218, 1)
+offset_left = 565.67175
+offset_top = 13.432823
+offset_right = 1867.6718
+offset_bottom = 186.43283
+scale = Vector2(0.8, 0.8)
+texture_under = ExtResource("8_n114b")
+texture_progress = ExtResource("9_mjfut")
 
 [node name="YesNoDialog" type="TextureRect" parent="PlayerUI" unique_id=895521157]
 visible = false
 layout_mode = 0
-offset_left = 113.4328
-offset_top = 485.07452
-offset_right = 1898.5073
-offset_bottom = 1550.7461
-texture = ExtResource("8_y4a7i")
+offset_left = 59.178986
+offset_top = 872.2395
+offset_right = 1559.179
+offset_bottom = 1372.2395
+rotation = 0.05235988
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("22_vfrtq")
+
+[node name="TextureRect" type="TextureRect" parent="PlayerUI/YesNoDialog" unique_id=1613989076]
+layout_mode = 0
+offset_left = 1112.7885
+offset_top = -68.78146
+offset_right = 1612.7885
+offset_bottom = 431.21854
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("24_2cs8a")
 
 [node name="YesButton" type="TextureButton" parent="PlayerUI/YesNoDialog" unique_id=996471822]
 layout_mode = 0
-offset_left = 1188.0594
-offset_top = 637.3136
-offset_right = 1316.0594
-offset_bottom = 765.3136
-scale = Vector2(6.3134336, 1.5373135)
-texture_normal = ExtResource("7_ddkst")
+offset_left = 1233.0695
+offset_top = -55.157337
+offset_right = 1833.2677
+offset_bottom = 316.2998
+
+[node name="TextureRect" type="TextureRect" parent="PlayerUI/YesNoDialog/YesButton" unique_id=1690228396]
+layout_mode = 0
+offset_left = 59.03741
+offset_top = 82.29579
+offset_right = 559.0374
+offset_bottom = 288.29578
+rotation = -0.2268928
+scale = Vector2(0.95, 0.95)
+pivot_offset = Vector2(226.2638, 103)
+texture = ExtResource("24_vfrtq")
 
 [node name="NoButton" type="TextureButton" parent="PlayerUI/YesNoDialog" unique_id=1975254144]
 layout_mode = 0
-offset_left = 1068.6566
-offset_top = 876.1194
-offset_right = 1196.6566
-offset_bottom = 1004.1194
-scale = Vector2(6.3134336, 1.5970149)
-texture_normal = ExtResource("7_ddkst")
+offset_left = 1095.1049
+offset_top = 272.68274
+offset_right = 1657.657
+offset_bottom = 632.75714
+
+[node name="TextureRect2" type="TextureRect" parent="PlayerUI/YesNoDialog/NoButton" unique_id=105488755]
+layout_mode = 0
+offset_left = -4.877781
+offset_top = -11.472967
+offset_right = 645.1222
+offset_bottom = 338.5271
+scale = Vector2(0.95, 0.95)
+pivot_offset = Vector2(324.99988, 153.14905)
+texture = ExtResource("25_vfrtq")
+
+[node name="Label" type="Label" parent="PlayerUI/YesNoDialog" unique_id=707631679]
+modulate = Color(0.22825047, 0.21940473, 0.234144, 1)
+layout_mode = 0
+offset_left = 971.36633
+offset_top = 37.023643
+offset_right = 1210.3663
+offset_bottom = 126.02365
+theme = SubResource("Theme_vfrtq")
+text = "80000"
 
 [node name="ItemSlots" type="HBoxContainer" parent="PlayerUI" unique_id=1907421638]
-custom_minimum_size = Vector2(500, 50)
 layout_mode = 0
-offset_left = 1743.2827
-offset_top = 1552.239
-offset_right = 2243.2827
-offset_bottom = 1702.239
-scale = Vector2(1.5483284, 1.5483284)
+offset_left = 1611.9402
+offset_top = 1480.5969
+offset_right = 2423.8804
+offset_bottom = 1736.5969
+alignment = 2
+
+[node name="Item3" type="TextureButton" parent="PlayerUI/ItemSlots" unique_id=2121748448]
+visible = false
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture_normal = ExtResource("10_x6ghj")
+
+[node name="TextureRect" type="TextureRect" parent="PlayerUI/ItemSlots/Item3" unique_id=1656406973]
+layout_mode = 0
+offset_left = 48.58198
+offset_top = -77.611946
+offset_right = 228.58199
+offset_bottom = 102.388054
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("23_nbck8")
+
+[node name="Item2" type="TextureButton" parent="PlayerUI/ItemSlots" unique_id=40345544]
+visible = false
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture_normal = ExtResource("10_x6ghj")
+
+[node name="TextureRect2" type="TextureRect" parent="PlayerUI/ItemSlots/Item2" unique_id=50281028]
+layout_mode = 0
+offset_left = 51.268738
+offset_top = -71.64177
+offset_right = 231.26874
+offset_bottom = 108.35823
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("24_wnpbf")
 
 [node name="Item1" type="TextureButton" parent="PlayerUI/ItemSlots" unique_id=1944678912]
 visible = false
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-texture_normal = ExtResource("7_ddkst")
+texture_normal = ExtResource("10_x6ghj")
 
-[node name="Item2" type="TextureButton" parent="PlayerUI/ItemSlots" unique_id=2032869318]
-visible = false
-custom_minimum_size = Vector2(150, 150)
-layout_mode = 2
-texture_normal = ExtResource("7_ddkst")
+[node name="TextureRect3" type="TextureRect" parent="PlayerUI/ItemSlots/Item1" unique_id=1950019909]
+layout_mode = 0
+offset_left = 53.9552
+offset_top = -71.64177
+offset_right = 233.9552
+offset_bottom = 108.35823
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("25_hlgq4")
 
-[node name="Item3" type="TextureButton" parent="PlayerUI/ItemSlots" unique_id=505404757]
+[node name="PauseMenu" type="TextureRect" parent="PlayerUI" unique_id=630351183]
 visible = false
-custom_minimum_size = Vector2(150, 150)
-layout_mode = 2
-texture_normal = ExtResource("7_ddkst")
+layout_mode = 0
+offset_left = -417.91046
+offset_top = 429.8508
+offset_right = 465.6715
+offset_bottom = 1429.8508
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("10_7jwoe")
+
+[node name="Label" type="Label" parent="PlayerUI/PauseMenu" unique_id=1593175871]
+modulate = Color(0.85490197, 0.9607843, 0.69803923, 1)
+layout_mode = 0
+offset_left = 104.47763
+offset_top = 116.41791
+offset_right = 250.47763
+offset_bottom = 195.41792
+rotation = -0.30284688
+theme = SubResource("Theme_vkwmj")
+text = "1/15"
+
+[node name="Label3" type="Label" parent="PlayerUI/PauseMenu" unique_id=1385568872]
+modulate = Color(0.22352941, 0.1882353, 0.20392157, 1)
+layout_mode = 0
+offset_left = 97.51245
+offset_top = 126.368164
+offset_right = 243.51245
+offset_bottom = 205.36816
+rotation = -0.30284688
+theme = SubResource("Theme_vkwmj")
+text = "1/15"
+
+[node name="Label2" type="Label" parent="PlayerUI/PauseMenu" unique_id=174134404]
+layout_mode = 0
+offset_left = 100.4975
+offset_top = 122.38806
+offset_right = 246.4975
+offset_bottom = 201.38806
+rotation = -0.30284688
+theme = SubResource("Theme_vkwmj")
+text = "1/15"
+
+[node name="ContinueButton" type="TextureButton" parent="PlayerUI/PauseMenu" unique_id=1187940011]
+layout_mode = 0
+offset_left = 167.16417
+offset_top = 159.20389
+offset_right = 676.6169
+offset_bottom = 413.9303
+
+[node name="TextureRect" type="TextureRect" parent="PlayerUI/PauseMenu/ContinueButton" unique_id=86934842]
+layout_mode = 0
+offset_left = -199.00499
+offset_top = -7.960167
+offset_right = 650.995
+offset_bottom = 342.03983
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(398.01, 147.83228)
+texture = ExtResource("11_l40ik")
+
+[node name="OptionButton" type="TextureButton" parent="PlayerUI/PauseMenu" unique_id=633991064]
+layout_mode = 0
+offset_left = 302.48755
+offset_top = 390.0497
+offset_right = 819.9005
+offset_bottom = 636.8159
+
+[node name="TextureRect2" type="TextureRect" parent="PlayerUI/PauseMenu/OptionButton" unique_id=162031829]
+layout_mode = 0
+offset_left = -111.44279
+offset_top = -55.721462
+offset_right = 688.5572
+offset_bottom = 344.27853
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(344.94183, 185.7378)
+texture = ExtResource("12_k3tlg")
+
+[node name="QuitButton" type="TextureButton" parent="PlayerUI/PauseMenu" unique_id=1723033491]
+layout_mode = 0
+offset_left = 103.55223
+offset_top = 546.6747
+offset_right = 555.55786
+offset_bottom = 812.9518
+rotation = 0.1616849
+
+[node name="TextureRect3" type="TextureRect" parent="PlayerUI/PauseMenu/QuitButton" unique_id=1901363302]
+layout_mode = 0
+offset_left = -229.71602
+offset_top = -72.833786
+offset_right = 790.284
+offset_bottom = 377.1662
+rotation = 0.13962634
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(454.30777, 201.83472)
+texture = ExtResource("13_sdp2q")
+
+[node name="loadout_display" parent="PlayerUI/PauseMenu" unique_id=1928538096 instance=ExtResource("25_vkwmj")]
+layout_mode = 0
+offset_left = 294.52737
+offset_top = 47.76113
+offset_right = 334.52734
+offset_bottom = 87.761116
+rotation = 0.13557824
+scale = Vector2(0.9, 0.9)
+
+[node name="TextureRect" type="TextureRect" parent="PlayerUI" unique_id=1015736352]
+modulate = Color(1, 1, 1, 0)
+z_index = 4096
+layout_mode = 0
+offset_left = -405.97015
+offset_right = 2638.806
+offset_bottom = 1826.8656
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_hc5ud")
+
+[node name="NoGem" type="TextureRect" parent="PlayerUI" unique_id=305345376]
+visible = false
+layout_mode = 0
+offset_left = 728.3582
+offset_top = 752.2388
+offset_right = 1411.3582
+offset_bottom = 1115.2388
+texture = ExtResource("35_hc5ud")
+
+[node name="NoSpace" type="TextureRect" parent="PlayerUI" unique_id=1229742236]
+visible = false
+layout_mode = 0
+offset_left = 704.4774
+offset_top = 692.53723
+offset_right = 1604.4775
+offset_bottom = 1292.5372
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("36_yccy2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerUI" unique_id=1192497336]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_qp6kn")
+speed_scale = 1.5
+
+[connection signal="mouse_entered" from="PlayerUI/YesNoDialog/YesButton" to="PlayerUI" method="_on_yes_button_mouse_entered"]
+[connection signal="mouse_exited" from="PlayerUI/YesNoDialog/YesButton" to="PlayerUI" method="_on_yes_button_mouse_exited"]
+[connection signal="mouse_entered" from="PlayerUI/YesNoDialog/NoButton" to="PlayerUI" method="_on_no_button_mouse_entered"]
+[connection signal="mouse_exited" from="PlayerUI/YesNoDialog/NoButton" to="PlayerUI" method="_on_no_button_mouse_exited"]
+[connection signal="button_up" from="PlayerUI/PauseMenu/ContinueButton" to="PlayerUI" method="_on_continue_button_button_up"]
+[connection signal="mouse_entered" from="PlayerUI/PauseMenu/ContinueButton" to="PlayerUI" method="_on_continue_button_mouse_entered"]
+[connection signal="mouse_exited" from="PlayerUI/PauseMenu/ContinueButton" to="PlayerUI" method="_on_continue_button_mouse_exited"]
+[connection signal="mouse_entered" from="PlayerUI/PauseMenu/OptionButton" to="PlayerUI" method="_on_option_button_mouse_entered"]
+[connection signal="mouse_exited" from="PlayerUI/PauseMenu/OptionButton" to="PlayerUI" method="_on_option_button_mouse_exited"]
+[connection signal="pressed" from="PlayerUI/PauseMenu/OptionButton" to="PlayerUI" method="_on_option_button_pressed"]
+[connection signal="button_up" from="PlayerUI/PauseMenu/QuitButton" to="PlayerUI" method="_on_quit_button_button_up"]
+[connection signal="mouse_entered" from="PlayerUI/PauseMenu/QuitButton" to="PlayerUI" method="_on_quit_button_mouse_entered"]
+[connection signal="mouse_exited" from="PlayerUI/PauseMenu/QuitButton" to="PlayerUI" method="_on_quit_button_mouse_exited"]
+[connection signal="animation_finished" from="PlayerUI/AnimationPlayer" to="PlayerUI" method="_on_animation_player_animation_finished"]

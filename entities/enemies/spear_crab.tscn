@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://48fqoio04jt5"]
 
 [ext_resource type="Script" uid="uid://b2hletfj1ht6a" path="res://entities/enemies/spear_crab.gd" id="1_jy7ln"]
-[ext_resource type="Texture2D" uid="uid://bl63drgpe423w" path="res://icon.svg" id="2_axs1w"]
 [ext_resource type="Shader" uid="uid://dtlquc4l1hh40" path="res://assets/player.gdshader" id="2_qeh8f"]
+[ext_resource type="Texture2D" uid="uid://jkxlj3clpvif" path="res://assets/enemy/crab.png" id="3_qeh8f"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l0qf8"]
 resource_local_to_scene = true
@@ -10,28 +10,65 @@ shader = ExtResource("2_qeh8f")
 shader_parameter/enabled = false
 shader_parameter/speed = 10.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0qf8"]
+atlas = ExtResource("3_qeh8f")
+region = Rect2(0, 0, 600, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05giv"]
+atlas = ExtResource("3_qeh8f")
+region = Rect2(600, 0, 600, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f8dh"]
+atlas = ExtResource("3_qeh8f")
+region = Rect2(1200, 0, 600, 500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g1rc7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0qf8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05giv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f8dh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_axs1w"]
-radius = 50.0
+radius = 88.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qeh8f"]
 radius = 1344.0238
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_l0qf8"]
-radius = 513.5601
+radius = 528.0
 
 [node name="SpearCrab" type="CharacterBody2D" unique_id=1667036106]
 collision_layer = 4
-collision_mask = 7
+collision_mask = 135
+motion_mode = 1
 platform_on_leave = 2
 script = ExtResource("1_jy7ln")
+min_spawn_count = 2
+max_spawn_count = 5
+dungeon_lvl_appear = 7
 hp = 25
 metadata/_custom_type_script = "uid://dhalpxunvn8ux"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1152901304]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2014317649]
 modulate = Color(1, 0.23137255, 0.21568628, 1)
 light_mask = 0
 material = SubResource("ShaderMaterial_l0qf8")
-texture = ExtResource("2_axs1w")
+position = Vector2(16, -32)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_g1rc7")
+autoplay = "default"
+frame_progress = 0.15233149
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=367250796]
 shape = SubResource("CircleShape2D_axs1w")

@@ -1,31 +1,379 @@
 [gd_scene format=3 uid="uid://dod5enhs22n01"]
 
-[ext_resource type="AudioStream" uid="uid://bsixa67wun2qu" path="res://assets/audio/lol.wav" id="1_aevjb"]
 [ext_resource type="Script" uid="uid://bu6qv2rlcbds1" path="res://scenes/sounds.gd" id="1_h5l0e"]
-[ext_resource type="AudioStream" uid="uid://cscghr2urg6xp" path="res://assets/audio/shot.wav" id="2_8b883"]
-[ext_resource type="AudioStream" uid="uid://dthdxioua477d" path="res://assets/audio/sw.wav" id="2_umdxc"]
-[ext_resource type="AudioStream" uid="uid://c1x3230fmt835" path="res://assets/audio/Boiler.wav" id="5_4v5pq"]
+[ext_resource type="AudioStream" uid="uid://yb6jpiqxisaq" path="res://assets/audio/gem/swing.wav" id="2_8b883"]
+[ext_resource type="AudioStream" uid="uid://d1ala1wp1677" path="res://assets/audio/bomb/ka_boom.wav" id="2_ayjjs"]
+[ext_resource type="AudioStream" uid="uid://cscilx64cq4rs" path="res://assets/audio/ghost/ooo.wav" id="2_icaqj"]
+[ext_resource type="AudioStream" uid="uid://cb83brs02v1v2" path="res://assets/audio/gem/swing2.wav" id="3_h5l0e"]
+[ext_resource type="AudioStream" uid="uid://bg187etjvddfs" path="res://assets/audio/bomb/boom.wav" id="3_l6vrb"]
+[ext_resource type="AudioStream" uid="uid://dw8tpgnifcfpm" path="res://assets/audio/ghost/ooo2.wav" id="3_vtt6b"]
+[ext_resource type="AudioStream" uid="uid://d0uks8tld0ju8" path="res://assets/audio/bomb/bam.wav" id="4_hgnek"]
+[ext_resource type="AudioStream" uid="uid://i0xer5i7tpr1" path="res://assets/audio/gem/swing3.wav" id="4_umdxc"]
+[ext_resource type="AudioStream" uid="uid://cbrvn3duhwsje" path="res://assets/audio/hahaah.wav" id="4_vtt6b"]
+[ext_resource type="AudioStream" uid="uid://by1hxaogow6s5" path="res://assets/audio/pot/break01.wav" id="5_3iyv6"]
+[ext_resource type="AudioStream" uid="uid://bapjnjt6k1ldp" path="res://assets/audio/snake/sss.wav" id="5_45dqd"]
+[ext_resource type="AudioStream" uid="uid://b1lcydmheui6n" path="res://assets/audio/snake/sss2.wav" id="6_cvwfi"]
+[ext_resource type="AudioStream" uid="uid://pbpq00svnbq4" path="res://assets/audio/pot/break02.wav" id="6_rl5xe"]
+[ext_resource type="AudioStream" uid="uid://c03msu072jpax" path="res://assets/audio/snake/sss3.wav" id="7_cvwfi"]
+[ext_resource type="AudioStream" uid="uid://dueokqdflh3uk" path="res://assets/audio/gem/unlock.wav" id="7_rl5xe"]
+[ext_resource type="AudioStream" uid="uid://d05d536rscubq" path="res://assets/audio/gem/cling.wav" id="8_qpfqm"]
+[ext_resource type="AudioStream" uid="uid://c5pts14he6oc6" path="res://assets/audio/slime_boss/slap.wav" id="8_rktom"]
+[ext_resource type="AudioStream" uid="uid://c7nenefwi60uh" path="res://assets/audio/slime_boss/slap2.wav" id="9_ct8qw"]
+[ext_resource type="AudioStream" uid="uid://b132hx8pfpos3" path="res://assets/audio/slime_boss/slap3.wav" id="10_s5dip"]
+[ext_resource type="AudioStream" uid="uid://dwcbq1wcmguw7" path="res://assets/audio/player/oof.wav" id="11_hkjo8"]
+[ext_resource type="AudioStream" uid="uid://tumv0ds2hsi7" path="res://assets/audio/player/oof2.wav" id="12_aw18o"]
+[ext_resource type="AudioStream" uid="uid://cnlaev0ju0p7j" path="res://assets/audio/player/oof3.wav" id="13_ax158"]
+[ext_resource type="AudioStream" uid="uid://cq3lsskvpbqg5" path="res://assets/audio/gem/block.wav" id="13_l6vrb"]
+[ext_resource type="AudioStream" uid="uid://dep7gjusg1gux" path="res://assets/audio/enemy_uouough.wav" id="14_ct8qw"]
+[ext_resource type="AudioStream" uid="uid://d0paam7pu7tyx" path="res://assets/audio/fwoot.wav" id="14_q8op2"]
+[ext_resource type="AudioStream" uid="uid://bictomx0ue1sa" path="res://assets/audio/fwoot2.wav" id="15_45dqd"]
+[ext_resource type="AudioStream" uid="uid://3uogqgh32hfc" path="res://assets/audio/yippie/yippie.wav" id="28_foome"]
+[ext_resource type="AudioStream" uid="uid://d3eupj8w40g20" path="res://assets/audio/Moody Dungeon.ogg" id="28_w7v5n"]
+[ext_resource type="AudioStream" uid="uid://bdufqoe11veng" path="res://assets/audio/yippie/yippie2.wav" id="29_1671b"]
+[ext_resource type="AudioStream" uid="uid://jf0s6y75nvyv" path="res://assets/audio/running.ogg" id="29_vm4a3"]
+[ext_resource type="AudioStream" uid="uid://bdwmr7ux47d48" path="res://assets/audio/yippie/yippie3.wav" id="30_mgm00"]
+[ext_resource type="AudioStream" uid="uid://bdw1271mbdy78" path="res://assets/audio/yippie/yippie4.wav" id="31_f4hrm"]
+[ext_resource type="AudioStream" uid="uid://787elnx2vv06" path="res://assets/audio/yippie/yippie5.wav" id="32_76rvx"]
 
 [node name="Node" type="Node" unique_id=571839848]
+process_mode = 3
 script = ExtResource("1_h5l0e")
 
-[node name="sword" type="AudioStreamPlayer2D" parent="." unique_id=803784654]
-stream = ExtResource("2_umdxc")
-pitch_scale = 5.0
+[node name="ooo" type="AudioStreamPlayer2D" parent="." unique_id=1787155244]
+stream = ExtResource("2_icaqj")
+volume_db = -10.0
+pitch_scale = 3.1
+max_polyphony = 5
+bus = &"Sfx"
 
-[node name="evil" type="AudioStreamPlayer2D" parent="." unique_id=2004606200]
-stream = ExtResource("1_aevjb")
-pitch_scale = 1.2
+[node name="ooo2" type="AudioStreamPlayer2D" parent="." unique_id=1919618636]
+stream = ExtResource("3_vtt6b")
+volume_db = -10.0
+pitch_scale = 3.1
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="ooo3" type="AudioStreamPlayer2D" parent="." unique_id=952918939]
+stream = ExtResource("4_vtt6b")
+volume_db = -10.0
+pitch_scale = 2.0
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="CURSE" type="AudioStreamPlayer2D" parent="." unique_id=1823773324]
+stream = ExtResource("4_vtt6b")
+volume_db = 4.0
+pitch_scale = 0.5
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="CURSE2" type="AudioStreamPlayer2D" parent="." unique_id=1720734932]
+stream = ExtResource("4_vtt6b")
+volume_db = 4.0
+pitch_scale = 0.7
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="sss" type="AudioStreamPlayer2D" parent="." unique_id=25756014]
+stream = ExtResource("5_45dqd")
+volume_db = -3.0
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="sss2" type="AudioStreamPlayer2D" parent="." unique_id=1586402730]
+stream = ExtResource("6_cvwfi")
+volume_db = -5.0
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="sss3" type="AudioStreamPlayer2D" parent="." unique_id=1545765948]
+stream = ExtResource("7_cvwfi")
+volume_db = -7.0
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="boom" type="AudioStreamPlayer2D" parent="." unique_id=334079601]
+stream = ExtResource("2_ayjjs")
+volume_db = -10.0
+max_polyphony = 4
+bus = &"Sfx"
+
+[node name="boom2" type="AudioStreamPlayer2D" parent="." unique_id=1911828672]
+stream = ExtResource("3_l6vrb")
+volume_db = -10.0
+max_polyphony = 4
+bus = &"Sfx"
+
+[node name="boom3" type="AudioStreamPlayer2D" parent="." unique_id=230889659]
+stream = ExtResource("4_hgnek")
+volume_db = -10.0
+max_polyphony = 4
+bus = &"Sfx"
+
+[node name="slime" type="AudioStreamPlayer2D" parent="." unique_id=1983392323]
+stream = ExtResource("8_rktom")
+volume_db = 5.0
+max_polyphony = 2
+bus = &"Sfx"
+
+[node name="slime2" type="AudioStreamPlayer2D" parent="." unique_id=191251971]
+stream = ExtResource("9_ct8qw")
+volume_db = 5.0
+max_polyphony = 2
+bus = &"Sfx"
+
+[node name="slime3" type="AudioStreamPlayer2D" parent="." unique_id=137353448]
+stream = ExtResource("10_s5dip")
+volume_db = 5.0
+max_polyphony = 2
+bus = &"Sfx"
+
+[node name="sword" type="AudioStreamPlayer2D" parent="." unique_id=803784654]
+stream = ExtResource("2_8b883")
+volume_db = 8.0
+max_polyphony = 2
+bus = &"Sfx"
+
+[node name="sword2" type="AudioStreamPlayer2D" parent="." unique_id=1760213549]
+stream = ExtResource("3_h5l0e")
+volume_db = 8.0
+max_polyphony = 2
+bus = &"Sfx"
+
+[node name="sword3" type="AudioStreamPlayer2D" parent="." unique_id=1517381170]
+stream = ExtResource("4_umdxc")
+volume_db = 8.0
+max_polyphony = 2
+bus = &"Sfx"
+
+[node name="fwoot" type="AudioStreamPlayer2D" parent="." unique_id=877982453]
+stream = ExtResource("14_q8op2")
+volume_db = 1.5
+pitch_scale = 0.7
+max_polyphony = 20
+bus = &"Sfx"
+
+[node name="fwoot2" type="AudioStreamPlayer2D" parent="." unique_id=26108874]
+stream = ExtResource("15_45dqd")
+volume_db = 1.5
+pitch_scale = 0.7
+max_polyphony = 20
+bus = &"Sfx"
+
+[node name="fwoot3" type="AudioStreamPlayer2D" parent="." unique_id=1928909178]
+stream = ExtResource("14_q8op2")
+volume_db = -5.5
+pitch_scale = 0.7
+max_polyphony = 20
+bus = &"Sfx"
+
+[node name="fwoot4" type="AudioStreamPlayer2D" parent="." unique_id=1091631043]
+stream = ExtResource("15_45dqd")
+volume_db = -5.5
+pitch_scale = 0.7
+max_polyphony = 20
+bus = &"Sfx"
+
+[node name="yeet" type="AudioStreamPlayer2D" parent="." unique_id=43297842]
+stream = ExtResource("14_q8op2")
+volume_db = 1.5
+pitch_scale = 0.6
+attenuation = 0.18946452
+max_polyphony = 10
+bus = &"Sfx"
+
+[node name="yeet2" type="AudioStreamPlayer2D" parent="." unique_id=426664691]
+stream = ExtResource("15_45dqd")
+volume_db = 1.5
+pitch_scale = 0.6
+attenuation = 0.18946452
+max_polyphony = 10
+bus = &"Sfx"
+
+[node name="oof_e" type="AudioStreamPlayer2D" parent="." unique_id=1376531171]
+stream = ExtResource("14_ct8qw")
+volume_db = -8.0
+pitch_scale = 2.3
+max_polyphony = 20
+bus = &"Sfx"
+
+[node name="oof_e3" type="AudioStreamPlayer2D" parent="." unique_id=1990587409]
+stream = ExtResource("14_ct8qw")
+volume_db = -8.0
+pitch_scale = 1.8
+max_polyphony = 20
+bus = &"Sfx"
+
+[node name="oof_e4" type="AudioStreamPlayer2D" parent="." unique_id=851282699]
+stream = ExtResource("14_ct8qw")
+volume_db = -8.0
+pitch_scale = 3.0
+max_polyphony = 20
+bus = &"Sfx"
+
+[node name="oof" type="AudioStreamPlayer2D" parent="." unique_id=812817334]
+stream = ExtResource("11_hkjo8")
+volume_db = 2.5
+pitch_scale = 1.3
+max_polyphony = 2
+bus = &"Sfx"
+
+[node name="oof2" type="AudioStreamPlayer2D" parent="." unique_id=554568734]
+stream = ExtResource("12_aw18o")
+volume_db = 2.5
+pitch_scale = 1.3
+max_polyphony = 2
+bus = &"Sfx"
+
+[node name="oof3" type="AudioStreamPlayer2D" parent="." unique_id=1053341927]
+stream = ExtResource("13_ax158")
+volume_db = 2.5
+pitch_scale = 1.3
+max_polyphony = 2
+bus = &"Sfx"
+
+[node name="break" type="AudioStreamPlayer2D" parent="." unique_id=2082417193]
+stream = ExtResource("5_3iyv6")
+volume_db = -10.0
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="break3" type="AudioStreamPlayer2D" parent="." unique_id=1526553184]
+stream = ExtResource("5_3iyv6")
+volume_db = -10.0
+pitch_scale = 0.9
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="break2" type="AudioStreamPlayer2D" parent="." unique_id=755119492]
+stream = ExtResource("6_rl5xe")
+volume_db = -10.0
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="break4" type="AudioStreamPlayer2D" parent="." unique_id=17366294]
+stream = ExtResource("6_rl5xe")
+volume_db = -10.0
+pitch_scale = 1.1
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="unlock" type="AudioStreamPlayer2D" parent="." unique_id=261798564]
+stream = ExtResource("7_rl5xe")
+volume_db = -5.0
+pitch_scale = 1.15
+bus = &"Sfx"
+
+[node name="cling" type="AudioStreamPlayer2D" parent="." unique_id=1976162686]
+stream = ExtResource("8_qpfqm")
+volume_db = -5.0
+pitch_scale = 2.13
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="cling2" type="AudioStreamPlayer2D" parent="." unique_id=605787829]
+stream = ExtResource("8_qpfqm")
+volume_db = -5.0
+pitch_scale = 1.5
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="cling3" type="AudioStreamPlayer2D" parent="." unique_id=395796284]
+stream = ExtResource("8_qpfqm")
+volume_db = -5.0
+pitch_scale = 2.85
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="clong" type="AudioStreamPlayer2D" parent="." unique_id=765509410]
+stream = ExtResource("8_qpfqm")
+volume_db = -10.0
+pitch_scale = 0.7
+attenuation = 5.2780313
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="clong2" type="AudioStreamPlayer2D" parent="." unique_id=6627511]
+stream = ExtResource("8_qpfqm")
+volume_db = -10.0
+pitch_scale = 0.9
+attenuation = 2.828427
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="clong3" type="AudioStreamPlayer2D" parent="." unique_id=897423518]
+stream = ExtResource("8_qpfqm")
+volume_db = -10.0
+pitch_scale = 0.8
+attenuation = 5.856342
+max_polyphony = 5
+bus = &"Sfx"
+
+[node name="block" type="AudioStreamPlayer2D" parent="." unique_id=2004606200]
+stream = ExtResource("13_l6vrb")
+volume_db = 5.0
+pitch_scale = 0.25
+max_polyphony = 7
+bus = &"Sfx"
+
+[node name="block2" type="AudioStreamPlayer2D" parent="." unique_id=2052840250]
+stream = ExtResource("13_l6vrb")
+volume_db = 11.0
+pitch_scale = 1.5
+max_polyphony = 7
+bus = &"Sfx"
 
 [node name="bullet" type="AudioStreamPlayer2D" parent="." unique_id=1271054185]
-stream = ExtResource("2_8b883")
 pitch_scale = 0.5
 max_polyphony = 25
+bus = &"Sfx"
 
 [node name="ghost" type="AudioStreamPlayer2D" parent="." unique_id=2068978163]
+bus = &"Sfx"
+
+[node name="yippie" type="AudioStreamPlayer2D" parent="." unique_id=1131466984]
+stream = ExtResource("28_foome")
+volume_db = -6.5
+bus = &"Sfx"
+
+[node name="yippie2" type="AudioStreamPlayer2D" parent="." unique_id=1644024317]
+stream = ExtResource("29_1671b")
+volume_db = -6.5
+bus = &"Sfx"
+
+[node name="yippie3" type="AudioStreamPlayer2D" parent="." unique_id=1692817980]
+stream = ExtResource("30_mgm00")
+volume_db = -6.5
+bus = &"Sfx"
+
+[node name="yippie4" type="AudioStreamPlayer2D" parent="." unique_id=1292323413]
+stream = ExtResource("31_f4hrm")
+volume_db = -6.5
+bus = &"Sfx"
+
+[node name="yippie5" type="AudioStreamPlayer2D" parent="." unique_id=482863341]
+stream = ExtResource("32_76rvx")
+volume_db = -6.5
+bus = &"Sfx"
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=2130268995]
-stream = ExtResource("5_4v5pq")
-volume_db = -80.0
+stream = ExtResource("28_w7v5n")
+volume_db = -21.0
+bus = &"Music"
+parameters/looping = true
+
+[node name="musicTitle" type="AudioStreamPlayer" parent="." unique_id=209935352]
+stream = ExtResource("29_vm4a3")
+volume_db = -14.0
+pitch_scale = 0.67
+bus = &"Music"
+parameters/looping = true
+
+[node name="note" type="AudioStreamPlayer2D" parent="." unique_id=478732286]
+stream = ExtResource("13_l6vrb")
+volume_db = 5.0
+max_polyphony = 7
+bus = &"Sfx"
 
 [connection signal="finished" from="music" to="." method="_on_music_finished"]
+[connection signal="finished" from="musicTitle" to="." method="_on_music_finished"]

@@ -4,17 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://c3owdgmvphvdr" path="res://assets/player/swbl.png" id="2_h2sfm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2sfm"]
+size = Vector2(16.329113, 13.86861)
 
 [node name="sword_blast" type="Area2D" unique_id=762263630]
-collision_mask = 15
+collision_mask = 205
 script = ExtResource("1_qffqh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1071513411]
-modulate = Color(0.4139335, 0.7244447, 0.8994777, 1)
+modulate = Color(0.54715323, 0.8280726, 0.9609886, 1)
 scale = Vector2(0.5, 0.4)
 texture = ExtResource("2_h2sfm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=966287379]
+position = Vector2(11.600005, -2.0000002)
 scale = Vector2(6.32, 5.4800005)
 shape = SubResource("RectangleShape2D_h2sfm")
 

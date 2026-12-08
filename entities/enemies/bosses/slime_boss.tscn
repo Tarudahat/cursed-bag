@@ -1,17 +1,46 @@
 [gd_scene format=3 uid="uid://d0euqrfpjmrwg"]
 
 [ext_resource type="Script" uid="uid://mfpjjgpwdaht" path="res://entities/enemies/bosses/slime_boss.gd" id="1_8mbs6"]
-[ext_resource type="Texture2D" uid="uid://bl63drgpe423w" path="res://icon.svg" id="2_6ogwb"]
 [ext_resource type="Shader" uid="uid://dtlquc4l1hh40" path="res://assets/player.gdshader" id="3_4ok1d"]
 [ext_resource type="Texture2D" uid="uid://ce24ixxxy7vnx" path="res://assets/player/shadow.png" id="3_6ogwb"]
+[ext_resource type="Texture2D" uid="uid://bh5tot4o6ypoa" path="res://assets/enemy/boss/slime.png" id="4_4ok1d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ok1d"]
+resource_local_to_scene = true
+shader = ExtResource("3_4ok1d")
+shader_parameter/enabled = false
+shader_parameter/speed = 10.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4ok1d"]
 radius = 89.696976
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4wh6f"]
+resource_local_to_scene = true
 shader = ExtResource("3_4ok1d")
 shader_parameter/enabled = false
 shader_parameter/speed = 10.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wh6f"]
+atlas = ExtResource("4_4ok1d")
+region = Rect2(0, 0, 820, 820)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eanqx"]
+atlas = ExtResource("4_4ok1d")
+region = Rect2(820, 0, 820, 820)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wh8un"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wh6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eanqx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ok1d"]
 radius = 294.11746
@@ -29,7 +58,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(4, 4)]
+"values": [Vector2(0.68, 0.68)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -67,6 +96,18 @@ tracks/3/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:z_index")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
 
 [sub_resource type="Animation" id="Animation_4ok1d"]
 resource_name = "atk_0"
@@ -92,7 +133,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.43333334, 0.6666667, 0.8, 1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(6, 1), Vector2(2, 6), Vector2(4, 6), Vector2(2, 6), Vector2(6, 1), Vector2(4, 4)]
+"values": [Vector2(0.87, 0.5), Vector2(0.68, 0.68), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(0.87, 0.5), Vector2(0.68, 0.68)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -105,6 +146,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(3.3, 2.5), Vector2(1.5, 2.5), Vector2(2.3, 2.5), Vector2(1.5, 2.5), Vector2(3.3, 2.5), Vector2(2.3, 2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:z_index")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.64, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 6, 6, 0]
 }
 
 [sub_resource type="Animation" id="Animation_eanqx"]
@@ -123,7 +176,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.43333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(4, 4), Vector2(6, 1)]
+"values": [Vector2(0.68, 0.68), Vector2(1.02, 0.51)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -174,7 +227,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.46666667, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(4, 4), Vector2(5, 1), Vector2(4, 4)]
+"values": [Vector2(0.68, 0.68), Vector2(1.2, 0.68), Vector2(0.68, 0.68)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -199,14 +252,15 @@ _data = {
 }
 
 [node name="SlimeBoss" type="CharacterBody2D" unique_id=1790595734]
-collision_layer = 4
+material = SubResource("ShaderMaterial_4ok1d")
+collision_layer = 5
 collision_mask = 5
 motion_mode = 1
 wall_min_slide_angle = 3.1415927
 safe_margin = 1.0
 script = ExtResource("1_8mbs6")
-value = 250
-hp = 1000
+value = 200
+hp = 250
 metadata/_custom_type_script = "uid://d3rg3tltonmlk"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1696870373]
@@ -220,15 +274,17 @@ shape = SubResource("CircleShape2D_4ok1d")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=132157114]
 modulate = Color(1, 1, 1, 0.49019608)
-position = Vector2(0, 216)
+position = Vector2(0, 183.99998)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_6ogwb")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=722338143]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2007229570]
 modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
 material = SubResource("ShaderMaterial_4wh6f")
-scale = Vector2(4, 4)
-texture = ExtResource("2_6ogwb")
+use_parent_material = true
+scale = Vector2(0.68, 0.68)
+sprite_frames = SubResource("SpriteFrames_wh8un")
+autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1489361129]
 position = Vector2(-1.9895202e-13, 55.999992)
@@ -239,6 +295,10 @@ shape = SubResource("CapsuleShape2D_4ok1d")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=171413515]
 libraries/ = SubResource("AnimationLibrary_4ok1d")
 
+[node name="Timer" type="Timer" parent="." unique_id=212083745]
+wait_time = 0.2
+autostart = true
+
 [connection signal="got_hit" from="." to="." method="_on_got_hit"]
 [connection signal="inv_end" from="." to="." method="_on_inv_end"]
 [connection signal="start_think" from="." to="." method="_on_start_think"]
@@ -246,3 +306,4 @@ libraries/ = SubResource("AnimationLibrary_4ok1d")
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -46,7 +46,7 @@ func _physics_process(_delta: float) -> void:
 				# close range atk
 				if player_in_range_close:
 					velocity *= 0.5
-					if !spr_inst.being_thrown && !spr_inst.on_ground && can_jab:
+					if !spr_inst.being_thrown && !spr_inst.on_ground && can_jab && !spr_inst.being_jabbed:
 						spr_inst.init_jab(Globals.player_node.global_position)
 					
 				# ranged movement and atk
@@ -79,6 +79,10 @@ func _physics_process(_delta: float) -> void:
 				$jab_cooldown.start()
 
 	char_entity_move_and_slide()
+
+	# avoid holes
+	if Globals.level_node && Globals.level_node.is_in_hole(global_position + movement_direction * 50.0):
+		movement_direction *= -1
 	
 	for i in get_slide_collision_count():
 		var collider = get_slide_collision(i).get_collider()

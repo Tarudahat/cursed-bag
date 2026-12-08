@@ -2,34 +2,58 @@
 
 [ext_resource type="Script" uid="uid://msqm1xahr3k6" path="res://entities/enemies/puff_shroom.gd" id="1_3jr3u"]
 [ext_resource type="Shader" uid="uid://dtlquc4l1hh40" path="res://assets/player.gdshader" id="2_k8pto"]
-[ext_resource type="Texture2D" uid="uid://bl63drgpe423w" path="res://icon.svg" id="2_lsmok"]
 [ext_resource type="PackedScene" uid="uid://buv32uo2em7hd" path="res://entities/misc/status_effect_cloud.tscn" id="3_3jr3u"]
+[ext_resource type="Texture2D" uid="uid://mn1bcyrqvxwk" path="res://assets/enemy/shroom.png" id="4_k8pto"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k8pto"]
-radius = 69.02898
+radius = 100.17984
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3jr3u"]
+radius = 489.02557
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ved2b"]
+resource_local_to_scene = true
 shader = ExtResource("2_k8pto")
 shader_parameter/enabled = false
 shader_parameter/speed = 10.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_3jr3u"]
-radius = 392.2499
+[sub_resource type="AtlasTexture" id="AtlasTexture_ved2b"]
+atlas = ExtResource("4_k8pto")
+region = Rect2(0, 0, 500, 420)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvgke"]
+atlas = ExtResource("4_k8pto")
+region = Rect2(500, 0, 500, 420)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hc1al"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ved2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvgke")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
 
 [node name="PuffShroom" type="CharacterBody2D" unique_id=244676389]
+z_index = 1
 collision_layer = 4
 collision_mask = 7
+motion_mode = 1
+platform_on_leave = 2
 script = ExtResource("1_3jr3u")
+enemy_type = 0
+max_spawn_count = 7
+dungeon_lvl_appear = 2
 hp = 25
 metadata/_custom_type_script = "uid://dhalpxunvn8ux"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921822449]
 shape = SubResource("CircleShape2D_k8pto")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1838650686]
-modulate = Color(0.42745098, 1, 0.38039216, 1)
-material = SubResource("ShaderMaterial_ved2b")
-texture = ExtResource("2_lsmok")
 
 [node name="Agro" type="Area2D" parent="." unique_id=2010393232]
 collision_layer = 0
@@ -39,6 +63,15 @@ collision_mask = 16
 shape = SubResource("CircleShape2D_3jr3u")
 
 [node name="StatusEffectCloud" parent="." unique_id=1516955722 instance=ExtResource("3_3jr3u")]
+position = Vector2(0, 48)
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2100127939]
+modulate = Color(0.42745098, 1, 0.38039216, 1)
+material = SubResource("ShaderMaterial_ved2b")
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_hc1al")
+autoplay = "default"
+frame_progress = 0.39229792
 
 [connection signal="got_hit" from="." to="." method="_on_got_hit"]
 [connection signal="inv_end" from="." to="." method="_on_inv_end"]

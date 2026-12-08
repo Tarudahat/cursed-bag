@@ -1,50 +1,45 @@
 [gd_scene format=3 uid="uid://cciyutjga0d27"]
 
 [ext_resource type="Script" uid="uid://dadxhj5svmeef" path="res://entities/enemies/snake.gd" id="1_ou7vw"]
-[ext_resource type="Texture2D" uid="uid://bl63drgpe423w" path="res://icon.svg" id="2_56ou3"]
+[ext_resource type="Texture2D" uid="uid://bx2cka0ketddt" path="res://assets/enemy/snake03.png" id="2_krq4j"]
+[ext_resource type="Shader" uid="uid://dtlquc4l1hh40" path="res://assets/player.gdshader" id="2_qes55"]
+[ext_resource type="Texture2D" uid="uid://eo8gjdggq7aq" path="res://assets/enemy/snake01.png" id="3_krq4j"]
+[ext_resource type="Texture2D" uid="uid://dayx5gqryb64f" path="res://assets/enemy/snake02.png" id="4_qes55"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_56ou3"]
-atlas = ExtResource("2_56ou3")
-region = Rect2(64, 42, 64, 42)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g34um"]
-atlas = ExtResource("2_56ou3")
-region = Rect2(64, 84, 64, 42)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kywox"]
-atlas = ExtResource("2_56ou3")
-region = Rect2(0, 75, 128, 25)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_krq4j"]
-atlas = ExtResource("2_56ou3")
-region = Rect2(0, 50, 128, 25)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g34um"]
+resource_local_to_scene = true
+shader = ExtResource("2_qes55")
+shader_parameter/enabled = false
+shader_parameter/speed = 10.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qes55"]
-atlas = ExtResource("2_56ou3")
-region = Rect2(0, 25, 128, 25)
+atlas = ExtResource("2_krq4j")
+region = Rect2(0, 0, 380, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74kfb"]
+atlas = ExtResource("3_krq4j")
+region = Rect2(0, 0, 630, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adl37"]
+atlas = ExtResource("4_qes55")
+region = Rect2(0, 0, 630, 290)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g34um"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_56ou3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g34um")
+"texture": SubResource("AtlasTexture_qes55")
 }],
 "loop": false,
 "name": &"bite",
-"speed": 5.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_kywox")
+"texture": SubResource("AtlasTexture_74kfb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_krq4j")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qes55")
+"texture": SubResource("AtlasTexture_adl37")
 }],
 "loop": true,
 "name": &"default",
@@ -56,22 +51,30 @@ radius = 24.0
 height = 224.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kywox"]
-radius = 440.2908
+radius = 360.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_krq4j"]
-radius = 144.88617
+radius = 96.332756
 
 [node name="Snake" type="CharacterBody2D" unique_id=1903271834]
 collision_layer = 4
 collision_mask = 135
+motion_mode = 1
 slide_on_ceiling = false
+platform_on_leave = 2
 script = ExtResource("1_ou7vw")
+min_spawn_count = 9
+max_spawn_count = 22
+dungeon_lvl_appear = 3
 metadata/_custom_type_script = "uid://dhalpxunvn8ux"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=341425236]
+material = SubResource("ShaderMaterial_g34um")
 position = Vector2(-40, 0)
-scale = Vector2(1.8, 1.8)
+scale = Vector2(0.48, 0.48)
 sprite_frames = SubResource("SpriteFrames_g34um")
+animation = &"bite"
+autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1120893224]
 position = Vector2(-40, 0)
@@ -86,23 +89,27 @@ collision_mask = 16
 shape = SubResource("CircleShape2D_kywox")
 
 [node name="CloseRange" type="Area2D" parent="." unique_id=1356788812]
+collision_layer = 0
+collision_mask = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CloseRange" unique_id=525778641]
 position = Vector2(72, 0)
 shape = SubResource("CircleShape2D_krq4j")
-disabled = true
 
 [node name="WanderTimer" type="Timer" parent="." unique_id=1389119037]
 wait_time = 3.0
 autostart = true
 
 [node name="BiteTimer" type="Timer" parent="." unique_id=622002429]
+wait_time = 1.2999999999999998
 one_shot = true
 
+[connection signal="got_hit" from="." to="." method="_on_got_hit"]
+[connection signal="inv_end" from="." to="." method="_on_inv_end"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]
 [connection signal="body_entered" from="FarRange" to="." method="_on_far_range_body_entered"]
 [connection signal="body_exited" from="FarRange" to="." method="_on_far_range_body_exited"]
 [connection signal="body_entered" from="CloseRange" to="." method="_on_close_range_body_entered"]
-[connection signal="body_exited" from="CloseRange" to="." method="_on_close_range_body_exited"]
 [connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]
 [connection signal="timeout" from="BiteTimer" to="." method="_on_bite_timer_timeout"]

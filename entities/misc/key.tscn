@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://db5cwbdjdqyqu" path="res://entities/misc/key.gd" id="1_2nk70"]
 [ext_resource type="Texture2D" uid="uid://budmakqegmnjh" path="res://assets/items/key.png" id="1_lwijo"]
+[ext_resource type="Shader" uid="uid://y1snst5y38dn" path="res://entities/misc/ankh.gdshader" id="2_cgici"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lwijo"]
 radius = 155.02902
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cgici"]
+shader = ExtResource("2_cgici")
 
 [node name="Key" type="Area2D" unique_id=747598528]
 collision_layer = 17
@@ -15,7 +19,13 @@ script = ExtResource("1_2nk70")
 shape = SubResource("CircleShape2D_lwijo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1161741560]
-scale = Vector2(0.65, 0.65)
+material = SubResource("ShaderMaterial_cgici")
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_lwijo")
 
+[node name="Timer" type="Timer" parent="." unique_id=685122155]
+wait_time = 1.4
+autostart = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

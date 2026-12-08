@@ -11,7 +11,7 @@ radius = 74.431175
 collision_layer = 128
 collision_mask = 5
 script = ExtResource("1_rpcwm")
-default_death = false
+show_status = false
 hp = 1
 auto_free_on_death = false
 

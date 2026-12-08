@@ -1,5 +1,6 @@
-extends CharEnemy
+extends CharEntity
 
+var gem = preload("res://entities/misc/gem.tscn")
 @export var max_value = 3
 
 # Called when the node enters the scene tree for the first time.
@@ -17,3 +18,4 @@ func _on_died() -> void:
 	$whole.visible = false
 	$broken.visible = true
 	$CollisionShape2D.set_deferred("disabled", true)
+	Sounds.play_break(global_position)

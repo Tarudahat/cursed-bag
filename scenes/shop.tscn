@@ -7,4 +7,5 @@
 script = ExtResource("1_xfvoa")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=44322387]
+visible = false
 texture = ExtResource("1_lx5au")

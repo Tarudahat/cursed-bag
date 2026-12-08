@@ -10,6 +10,7 @@ var can_shoot = true
 func _ready():
 	super()
 	$Sprite2D.material.set_shader_parameter("enabled", false)
+	$AnimationPlayer.play("shoot")
 
 func _process(_delta: float) -> void:
 	if can_shoot && can_shoot_wave:
@@ -18,6 +19,8 @@ func _process(_delta: float) -> void:
 			ang = PI / 8
 		for i in range(8):
 			var blast = bullet_node.instantiate()
+			if has_status_effect(StatusEffect.TINY):
+				blast.scale *= scale.x
 			blast.direction = Vector2(cos(ang), sin(ang))
 			blast.position = position + blast.direction * 10
 			get_parent().add_child(blast)
@@ -35,8 +38,8 @@ func _process(_delta: float) -> void:
 	char_entity_move_and_slide()
 
 func _on_shoot_pattern_cooldown_timeout() -> void:
-	can_shoot = true
-
+	$AnimationPlayer.play("shoot")
+	
 func _on_shoot_wave_cooldown_timeout() -> void:
 	can_shoot_wave = true
 	
@@ -45,3 +48,9 @@ func _on_got_hit(_hp) -> void:
 
 func _on_inv_end() -> void:
 	$Sprite2D.material.set_shader_parameter("enabled", false)
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "shoot":
+		can_shoot = true
+		

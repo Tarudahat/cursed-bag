@@ -19,8 +19,9 @@ func _ready() -> void:
 	$BeamCD.start()
 	$WanderCD.start()
 	wander_start_pos = global_position
-	
-	
+	$AnimatedSprite2D.material.set_shader_parameter("enabled", false)
+
+
 
 func _physics_process(delta: float) -> void:
 	# wander around
@@ -34,6 +35,8 @@ func _physics_process(delta: float) -> void:
 	# charge and shoot magic beam - confusion - tiny - bouncy
 	if Globals.player_node && agro && can_shoot:
 		var magic_beam_inst = magic_beam_rsrcs.instantiate()
+		if has_status_effect(StatusEffect.TINY):
+			magic_beam_inst.scale *= scale.x
 		magic_beam_inst.status_effect = magic_beam_effect_pool[randi_range(0, magic_beam_effect_pool.size() - 1)]
 		if magic_beam_inst.status_effect == StatusEffect.BOUNCY:
 			magic_beam_inst.effect_duration = 2.0
@@ -60,7 +63,7 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 
 
 func _on_beam_cd_timeout() -> void:
-	can_shoot = true
+	$AnimationPlayer.play("shoot")
 
 func _on_wander_cd_timeout() -> void:
 	next_wander_target()
@@ -69,3 +72,16 @@ func _on_wander_cd_timeout() -> void:
 	$WanderCD.start()
 	wander_start_pos = global_position
 	prev_pos = wander_start_pos
+
+
+func _on_got_hit(_hp) -> void:
+	$AnimatedSprite2D.material.set_shader_parameter("enabled", true)
+
+func _on_inv_end() -> void:
+	$AnimatedSprite2D.material.set_shader_parameter("enabled", false)
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	match anim_name:
+		"shoot":
+			can_shoot = true

@@ -1,40 +1,90 @@
 [gd_scene format=3 uid="uid://goosr634uwgg"]
 
 [ext_resource type="Script" uid="uid://hbf1g634abvf" path="res://entities/enemies/mage.gd" id="1_evtv4"]
-[ext_resource type="Texture2D" uid="uid://uv076jj83h6j" path="res://assets/player/hero_front.png" id="2_1lqty"]
+[ext_resource type="Shader" uid="uid://dtlquc4l1hh40" path="res://assets/player.gdshader" id="2_d1m2g"]
+[ext_resource type="Texture2D" uid="uid://boftlmx1fj2qs" path="res://assets/enemy/mage.png" id="3_1lqty"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d1m2g"]
 radius = 152.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_y6huv"]
-atlas = ExtResource("2_1lqty")
-region = Rect2(0, 0, 400, 400)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y6huv"]
+resource_local_to_scene = true
+shader = ExtResource("2_d1m2g")
+shader_parameter/enabled = false
+shader_parameter/speed = 10.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a61ui"]
-atlas = ExtResource("2_1lqty")
-region = Rect2(400, 0, 400, 400)
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1m2g"]
+atlas = ExtResource("3_1lqty")
+region = Rect2(0, 0, 360, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6huv"]
+atlas = ExtResource("3_1lqty")
+region = Rect2(360, 0, 360, 360)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cbu1o"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_y6huv")
+"texture": SubResource("AtlasTexture_d1m2g")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_a61ui")
+"texture": SubResource("AtlasTexture_y6huv")
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
+"speed": 6.2
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_evtv4"]
 radius = 1542.9485
 
+[sub_resource type="Animation" id="Animation_1lqty"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.6, 0.6)]
+}
+
+[sub_resource type="Animation" id="Animation_d1m2g"]
+resource_name = "shoot"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(0.8, 0.8), Vector2(0.6, 0.6)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y6huv"]
+_data = {
+&"RESET": SubResource("Animation_1lqty"),
+&"shoot": SubResource("Animation_d1m2g")
+}
+
 [node name="CharEnemy" type="CharacterBody2D" unique_id=1117018489]
-collision_layer = 5
-collision_mask = 5
+collision_layer = 133
+collision_mask = 133
+motion_mode = 1
+platform_on_leave = 2
 script = ExtResource("1_evtv4")
+enemy_type = 0
+min_spawn_count = 2
+max_spawn_count = 3
+dungeon_lvl_appear = 8
+interacts_with_floor = false
 metadata/_custom_type_script = "uid://dhalpxunvn8ux"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=373116511]
@@ -42,9 +92,11 @@ shape = SubResource("CircleShape2D_d1m2g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1481800307]
 self_modulate = Color(5.4700704, 0, 0, 1)
-scale = Vector2(0.5, 0.5)
+material = SubResource("ShaderMaterial_y6huv")
+scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_cbu1o")
-frame_progress = 0.027012786
+autoplay = "default"
+frame_progress = 0.5659577
 
 [node name="Area2D" type="Area2D" parent="." unique_id=608626512]
 collision_layer = 0
@@ -57,7 +109,14 @@ shape = SubResource("CircleShape2D_evtv4")
 
 [node name="WanderCD" type="Timer" parent="." unique_id=400881814]
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1145431020]
+libraries/ = SubResource("AnimationLibrary_y6huv")
+speed_scale = 2.0
+
+[connection signal="got_hit" from="." to="." method="_on_got_hit"]
+[connection signal="inv_end" from="." to="." method="_on_inv_end"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="timeout" from="BeamCD" to="." method="_on_beam_cd_timeout"]
 [connection signal="timeout" from="WanderCD" to="." method="_on_wander_cd_timeout"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

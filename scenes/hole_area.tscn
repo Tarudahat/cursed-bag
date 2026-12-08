@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b6inkdodo7f7e"]
+
+[ext_resource type="Script" uid="uid://cuthtstof0ic8" path="res://scenes/hole_area.gd" id="1_7c8wj"]
+
+[node name="HoleArea" type="Area2D" unique_id=415338700]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_7c8wj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

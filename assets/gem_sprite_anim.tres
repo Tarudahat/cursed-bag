@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dlo6usosdxxh3"]
+
+[ext_resource type="Texture2D" uid="uid://lgvj7uuewtk5" path="res://assets/items/dia1.png" id="1_56o7v"]
+[ext_resource type="Texture2D" uid="uid://bdfmu0bikou5x" path="res://assets/items/dia2.png" id="2_a8axe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybki2"]
+atlas = ExtResource("1_56o7v")
+region = Rect2(0, 0, 235, 235)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsij0"]
+atlas = ExtResource("2_a8axe")
+region = Rect2(0, 0, 235, 235)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybki2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsij0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]

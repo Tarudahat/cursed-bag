@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dfo7efkt0pn3i"]
+
+[ext_resource type="Script" uid="uid://dwhyoayum6uil" path="res://entities/enemies/doctor.gd" id="1_ddhs2"]
+[ext_resource type="Shader" uid="uid://dtlquc4l1hh40" path="res://assets/player.gdshader" id="1_ihcls"]
+[ext_resource type="Texture2D" uid="uid://dhuk1bh3f3m34" path="res://assets/enemy/doc.png" id="3_ihcls"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6wu0g"]
+resource_local_to_scene = true
+shader = ExtResource("1_ihcls")
+shader_parameter/enabled = false
+shader_parameter/speed = 10.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ihcls"]
+resource_local_to_scene = true
+shader = ExtResource("1_ihcls")
+shader_parameter/enabled = false
+shader_parameter/speed = 10.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_726j8"]
+atlas = ExtResource("3_ihcls")
+region = Rect2(450, 0, 450, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wu0g"]
+atlas = ExtResource("3_ihcls")
+region = Rect2(0, 0, 450, 450)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubiy3"]
+atlas = ExtResource("3_ihcls")
+region = Rect2(900, 0, 450, 450)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6wu0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_726j8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wu0g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubiy3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ddhs2"]
+radius = 104.69002
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ihcls"]
+radius = 768.4068
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6wu0g"]
+radius = 188.01064
+
+[node name="Doctor" type="CharacterBody2D" unique_id=2103569558]
+material = SubResource("ShaderMaterial_6wu0g")
+collision_layer = 4
+collision_mask = 133
+motion_mode = 1
+platform_on_leave = 2
+script = ExtResource("1_ddhs2")
+enemy_type = 0
+max_spawn_count = 6
+dungeon_lvl_appear = 5
+value = 5
+hp = 30
+metadata/_custom_type_script = "uid://dhalpxunvn8ux"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=971839305]
+material = SubResource("ShaderMaterial_ihcls")
+position = Vector2(0, -7.9999995)
+scale = Vector2(0.52, 0.52)
+sprite_frames = SubResource("SpriteFrames_6wu0g")
+autoplay = "default"
+frame_progress = 0.4306408
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1534582599]
+shape = SubResource("CircleShape2D_ddhs2")
+
+[node name="SightArea" type="Area2D" parent="." unique_id=1255743570]
+collision_layer = 0
+collision_mask = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SightArea" unique_id=1407210893]
+shape = SubResource("CircleShape2D_ihcls")
+
+[node name="TreatmentArea" type="Area2D" parent="." unique_id=1556441056]
+collision_layer = 0
+collision_mask = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TreatmentArea" unique_id=60209893]
+shape = SubResource("CircleShape2D_6wu0g")
+
+[node name="TreatmentPrepTimer" type="Timer" parent="." unique_id=511037288]
+one_shot = true
+
+[node name="SightCooldownTimer" type="Timer" parent="." unique_id=431063079]
+one_shot = true
+
+[node name="WanderCooldownTimer" type="Timer" parent="." unique_id=1988422449]
+autostart = true
+
+[connection signal="got_hit" from="." to="." method="_on_got_hit"]
+[connection signal="inv_end" from="." to="." method="_on_inv_end"]
+[connection signal="body_entered" from="SightArea" to="." method="_on_sight_area_body_entered"]
+[connection signal="body_exited" from="SightArea" to="." method="_on_sight_area_body_exited"]
+[connection signal="body_entered" from="TreatmentArea" to="." method="_on_treatment_area_body_entered"]
+[connection signal="body_exited" from="TreatmentArea" to="." method="_on_treatment_area_body_exited"]
+[connection signal="timeout" from="TreatmentPrepTimer" to="." method="_on_treatment_prep_timer_timeout"]
+[connection signal="timeout" from="SightCooldownTimer" to="." method="_on_sight_cooldown_timer_timeout"]
+[connection signal="timeout" from="WanderCooldownTimer" to="." method="_on_wander_cooldown_timer_timeout"]

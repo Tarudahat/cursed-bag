@@ -5,7 +5,8 @@ var bullet_node = preload("res://entities/enemies/bullet.tscn")
 @export var bullet_count = 8
 @export var dmg = 10
 enum Patterns {WALL, SPIRAL, UN}
-var wave_count = 64
+var active_pattern = randi_range(0,2)
+var wave_count = 40
 var wave = 1
 var can_shoot_wave = true
 var can_shoot = true
@@ -15,7 +16,6 @@ func _ready():
 	super()
 	Globals.boss = self
 
-	$Sprite2D.material.set_shader_parameter("enabled", false)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func perform_shot_pattern(pattern: Patterns):
@@ -42,9 +42,10 @@ func perform_shot_pattern(pattern: Patterns):
 			can_shoot = false
 			$shoot_pattern_cooldown.start()
 			wave = 0
+			active_pattern = randi_range(0,2)
 
 func _process(delta: float) -> void:
-	perform_shot_pattern(1)
+	perform_shot_pattern(active_pattern)
 
 func _on_shoot_pattern_cooldown_timeout() -> void:
 	can_shoot = true
@@ -52,9 +53,9 @@ func _on_shoot_pattern_cooldown_timeout() -> void:
 func _on_shoot_wave_cooldown_timeout() -> void:
 	can_shoot_wave = true
 	
-func _on_got_hit(hp, val) -> void:
-	$Sprite2D.material.set_shader_parameter("enabled", true)
+func _on_got_hit(hp) -> void:
+	material.set_shader_parameter("enabled", true)
 
 func _on_inv_end() -> void:
-	$Sprite2D.material.set_shader_parameter("enabled", false)
+	material.set_shader_parameter("enabled", false)
 	

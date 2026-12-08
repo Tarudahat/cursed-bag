@@ -1,31 +1,52 @@
 [gd_scene format=3 uid="uid://huio6r6mmyhy"]
 
 [ext_resource type="Script" uid="uid://c8mecio4u5pql" path="res://entities/misc/shop_item.gd" id="1_1vvu0"]
-[ext_resource type="Texture2D" uid="uid://bbwybnxnkjuwr" path="res://assets/UI/controls/keyboard/e.png" id="2_vmvxg"]
-[ext_resource type="Texture2D" uid="uid://bl63drgpe423w" path="res://icon.svg" id="3_kpspb"]
+[ext_resource type="Shader" uid="uid://y1snst5y38dn" path="res://entities/misc/ankh.gdshader" id="2_ksgsa"]
+[ext_resource type="Texture2D" uid="uid://bxtw7y8txuh44" path="res://assets/UI/E01.png" id="3_bcfw1"]
 [ext_resource type="Texture2D" uid="uid://rvnturtbhlhv" path="res://assets/UI/items/ANTIDOTE.png" id="3_vmvxg"]
+[ext_resource type="Texture2D" uid="uid://bttw7xghd0nyb" path="res://assets/items/hentai.png" id="4_ksgsa"]
+[ext_resource type="Texture2D" uid="uid://bblgu0ntog3m4" path="res://assets/UI/E02.png" id="4_kwil0"]
+[ext_resource type="FontFile" uid="uid://bp850dd4q0755" path="res://assets/nums.otf" id="6_g2ad8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xohut"]
-radius = 297.7247
+radius = 336.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ksgsa"]
-atlas = ExtResource("3_kpspb")
-region = Rect2(0, 0, 32, 64)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g2ad8"]
+shader = ExtResource("2_ksgsa")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dykn"]
+atlas = ExtResource("3_bcfw1")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3xl3"]
+atlas = ExtResource("4_kwil0")
+region = Rect2(0, 0, 160, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t253q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dykn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3xl3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.7
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2ad8"]
-atlas = ExtResource("3_kpspb")
-region = Rect2(32, 64, 32, 64)
+atlas = ExtResource("4_ksgsa")
+region = Rect2(0, 0, 450, 540)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bcfw1"]
-atlas = ExtResource("3_kpspb")
-region = Rect2(64, 0, 32, 64)
+atlas = ExtResource("4_ksgsa")
+region = Rect2(450, 0, 450, 540)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kwil0"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ksgsa")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_g2ad8")
 }, {
@@ -34,8 +55,13 @@ animations = [{
 }],
 "loop": true,
 "name": &"default",
-"speed": 3.5
+"speed": 3.2
 }]
+
+[sub_resource type="Theme" id="Theme_bcfw1"]
+default_base_scale = 100.0
+default_font = ExtResource("6_g2ad8")
+default_font_size = 100
 
 [node name="ShopItem" type="Area2D" unique_id=674252174]
 scale = Vector2(0.5, 0.5)
@@ -44,22 +70,36 @@ collision_mask = 16
 script = ExtResource("1_1vvu0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=733485952]
-position = Vector2(0, 96)
 shape = SubResource("CircleShape2D_xohut")
 
-[node name="interaction_icon" type="Sprite2D" parent="." unique_id=843953139]
-position = Vector2(0, -256)
-texture = ExtResource("2_vmvxg")
+[node name="interaction_icon" type="AnimatedSprite2D" parent="." unique_id=1168534082]
+material = SubResource("ShaderMaterial_g2ad8")
+position = Vector2(0, -592)
+scale = Vector2(1.1, 1.1)
+sprite_frames = SubResource("SpriteFrames_t253q")
+autoplay = "default"
+frame_progress = 0.9291622
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1219206107]
-position = Vector2(0, 152)
-scale = Vector2(4, 4)
+position = Vector2(0, -152)
 sprite_frames = SubResource("SpriteFrames_kwil0")
-frame_progress = 0.307989
+autoplay = "default"
+frame_progress = 0.118799925
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1187535907]
-scale = Vector2(1.8, 1.8)
+position = Vector2(0, -304.00006)
+scale = Vector2(1.3, 1.3)
 texture = ExtResource("3_vmvxg")
+
+[node name="Label" type="Label" parent="Sprite2D" unique_id=537480988]
+modulate = Color(0.84705883, 0.9647059, 0.6901961, 1)
+offset_left = -83.076904
+offset_top = 147.69238
+offset_right = 83.923096
+offset_bottom = 245.69238
+theme = SubResource("Theme_bcfw1")
+text = "100"
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

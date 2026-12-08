@@ -1,8 +1,12 @@
 extends CharacterBody2D
 class_name CharEntity
 
-enum StatusEffect {STUN, POISON, SLOW, INSTANT_DEATH, BOUNCY, TINY, REVERSE, HOVER, BOUNCER}
-var has_tick_timer: Dictionary[StatusEffect, bool] = {StatusEffect.POISON: true}
+var status_eff_rsrc = preload("res://entities/status_indicator.tscn")
+var status_indicator
+@export var show_status: bool = true
+
+enum StatusEffect {STUN, POISON, HEALING, SLOW, INSTANT_DEATH, BOUNCY, TINY, REVERSE, HOVER, BOUNCER, DEATH_BRINGER}
+var has_tick_timer: Dictionary[StatusEffect, bool] = {StatusEffect.POISON: true, StatusEffect.HEALING: true}
 
 @export var hp: int = 10
 var max_hp = hp
@@ -81,13 +85,18 @@ func _ready() -> void:
 
 		if has_tick_timer.has(status_effect):
 			status_tick_timers[status_effect] = Timer.new()
+			add_child(status_tick_timers[status_effect])
 			status_tick_timers[status_effect].timeout.connect(tick_status_effect.bind(status_effect))
 
+	if show_status:
+		status_indicator = status_eff_rsrc.instantiate()
+		add_child(status_indicator)
 
 #### dmg taking utilities ####
 
 func heal(amount: int) -> void:
 	hp += amount
+	hp = min(max_hp, hp)
 	emit_signal("got_healed", hp)
 
 func damage(amount: int) -> void:
@@ -132,11 +141,14 @@ func apply_status_effect(status_effect: StatusEffect, duration: float = status_d
 				StatusEffect.BOUNCER:
 					is_bouncer = true
 
+		if show_status && status_indicator.get_child_count() > status_effect as int:
+			status_indicator.get_child(status_effect as int).visible = true
+
 	status_timers[status_effect].wait_time = duration
 	status_timers[status_effect].start()
 
 	var tick_timer = status_tick_timers.get(status_effect, null)
-	if tick_timer != null:
+	if tick_timer:
 		tick_timer.wait_time = tick_delay
 		tick_timer.start()
 
@@ -157,12 +169,25 @@ func clear_status_effect(status_effect: StatusEffect) -> void:
 					speed_multiply = abs(speed_multiply)
 				StatusEffect.BOUNCER:
 					is_bouncer = false
+					
+		if show_status && status_indicator.get_child_count() > status_effect as int:
+			status_indicator.get_child(status_effect as int).visible = false
 
+		var tick_timer = status_tick_timers.get(status_effect, null)
+		if tick_timer:
+			tick_timer.stop()
 
 		active_status_effects.erase(status_effect)
 		emit_signal("status_effect_cleared", status_effect)
 
 func tick_status_effect(status_effect: StatusEffect) -> void:
+	if default_status_effect_behaviours:
+		match status_effect:
+			StatusEffect.POISON:
+				damage(5)
+			StatusEffect.HEALING:
+				heal(15)
+				
 	emit_signal("got_status_ticked", status_effect)
 	status_tick_timers[status_effect].start()
 
@@ -174,6 +199,8 @@ func char_entity_move_and_slide() -> bool:
 	elif !knockback_velocity.is_equal_approx(Vector2.ZERO):
 		velocity = knockback_velocity
 		knockback_velocity = Vector2.ZERO
+		if self is Player:
+			print(velocity,knockback_velocity)
 
 	if falling_into_hole:
 		velocity = global_position.direction_to(hole_global_pos) * 100
@@ -189,7 +216,7 @@ func char_entity_move_and_slide() -> bool:
 			var collider = collision.get_collider()
 			
 			var tilemap_layer = collider as TileMapLayer
-			if tilemap_layer && Globals.level_node && Globals.level_node.has_node("tilemap") && tilemap_layer == Globals.level_node.get_node("tilemap"):
+			if interacts_with_floor && tilemap_layer && Globals.level_node && Globals.level_node.has_node("tilemap") && tilemap_layer == Globals.level_node.get_node("tilemap"):
 				var tile_pos = Globals.level_node.global_to_tilemap(collision.get_position())
 				hole_global_pos = Globals.level_node.tilemap_to_global(tile_pos)
 				var tile_data = tilemap_layer.get_cell_tile_data(tile_pos)
@@ -232,3 +259,4 @@ func knockback(knockback_velocity_arg: Vector2) -> void:
 	if can_get_hit || can_knockback_during_inv && !has_status_effect(StatusEffect.BOUNCY):
 		knockback_velocity = knockback_velocity_arg * (1 - knockback_resistance)
 		emit_signal("got_knocked_back", knockback_velocity)
+		

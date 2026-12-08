@@ -5,16 +5,23 @@
 [ext_resource type="Texture2D" uid="uid://crbo5an430kmp" path="res://assets/player/sword.png" id="2_rfe5m"]
 [ext_resource type="Texture2D" uid="uid://3kyr4gu143lh" path="res://assets/player/shield.png" id="3_q0i8f"]
 [ext_resource type="PackedScene" uid="uid://dqjsnom7klwtw" path="res://entities/spear.tscn" id="9_bectd"]
+[ext_resource type="Texture2D" uid="uid://vovimc3s08ai" path="res://assets/player/hero_back_girl.png" id="10_a1qjk"]
 [ext_resource type="Texture2D" uid="uid://ce24ixxxy7vnx" path="res://assets/player/shadow.png" id="10_q0i8f"]
+[ext_resource type="Texture2D" uid="uid://bmo4h134wqn85" path="res://assets/player/hero_front_girl.png" id="11_j3ovn"]
 [ext_resource type="Texture2D" uid="uid://djprlh7kyjjxa" path="res://assets/player/hero_back.png" id="11_kdgjc"]
+[ext_resource type="Texture2D" uid="uid://b6vv43da8dtis" path="res://assets/player/hero_l_GIRL.png" id="12_afbqv"]
 [ext_resource type="Texture2D" uid="uid://uv076jj83h6j" path="res://assets/player/hero_front.png" id="12_q0i8f"]
 [ext_resource type="Texture2D" uid="uid://dran0t055o5hr" path="res://assets/player/hero_l.png" id="13_0i614"]
+[ext_resource type="Texture2D" uid="uid://bm1q2wmhgv14l" path="res://assets/player/hero_back_anime.png" id="13_gx6sm"]
+[ext_resource type="Texture2D" uid="uid://bh8wsytd1wojy" path="res://assets/player/hero_front_anime.png" id="14_yqrof"]
+[ext_resource type="Texture2D" uid="uid://coxbd031th1oh" path="res://assets/player/hero_l_anime.png" id="15_3wlsy"]
+[ext_resource type="Texture2D" uid="uid://c64ts6qtdg6wr" path="res://assets/player/gun.png" id="16_yqrof"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b0kkn"]
 radius = 56.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b0kkn"]
-size = Vector2(26.541565, 20)
+size = Vector2(24.903702, 5.823525)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e4p34"]
 
@@ -83,8 +90,128 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx6sm"]
+atlas = ExtResource("10_a1qjk")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqrof"]
+atlas = ExtResource("10_a1qjk")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wlsy"]
+atlas = ExtResource("11_j3ovn")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2kln"]
+atlas = ExtResource("11_j3ovn")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_we0b7"]
+atlas = ExtResource("12_afbqv")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtric"]
+atlas = ExtResource("12_afbqv")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eyb6c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx6sm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqrof")
+}],
+"loop": true,
+"name": &"back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wlsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2kln")
+}],
+"loop": true,
+"name": &"front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_we0b7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtric")
+}],
+"loop": true,
+"name": &"side",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eyb6c"]
+atlas = ExtResource("13_gx6sm")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_221hk"]
+atlas = ExtResource("13_gx6sm")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghoj8"]
+atlas = ExtResource("14_yqrof")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1t22"]
+atlas = ExtResource("14_yqrof")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50fht"]
+atlas = ExtResource("15_3wlsy")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wuv6x"]
+atlas = ExtResource("15_3wlsy")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qpopc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eyb6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_221hk")
+}],
+"loop": true,
+"name": &"back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghoj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1t22")
+}],
+"loop": true,
+"name": &"front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50fht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wuv6x")
+}],
+"loop": true,
+"name": &"side",
+"speed": 5.0
+}]
+
 [node name="Player" type="CharacterBody2D" unique_id=1507622502]
-z_index = 1
+z_index = 2
 collision_layer = 22
 collision_mask = 151
 platform_on_leave = 2
@@ -100,11 +227,21 @@ position = Vector2(0, 28)
 shape = SubResource("CircleShape2D_b0kkn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1318522249]
+process_mode = 3
 zoom = Vector2(0.676, 0.676)
 process_callback = 0
+limit_left = 600
+limit_top = 600
+limit_right = 1920
+limit_bottom = 1200
 position_smoothing_speed = 100.0
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=377737936]
+
+[node name="Gun" type="Sprite2D" parent="." unique_id=104359495]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_yqrof")
 
 [node name="Spear" parent="." unique_id=650557577 instance=ExtResource("9_bectd")]
 visible = false
@@ -113,7 +250,7 @@ speed = 2.5
 [node name="Sword" type="Area2D" parent="." unique_id=1763883276]
 scale = Vector2(0.7419884, 0.7419884)
 collision_layer = 0
-collision_mask = 134
+collision_mask = 198
 
 [node name="Sprite2D" type="Sprite2D" parent="Sword" unique_id=1030752979]
 position = Vector2(258.76413, 0)
@@ -122,7 +259,7 @@ scale = Vector2(0.65, 0.65)
 texture = ExtResource("2_rfe5m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword" unique_id=1113262690]
-position = Vector2(248.1368, 0)
+position = Vector2(260.78577, -6.7386494)
 scale = Vector2(13.799999, 3.2399998)
 shape = SubResource("RectangleShape2D_b0kkn")
 
@@ -141,18 +278,39 @@ scale = Vector2(2.1150022, 10.224407)
 shape = SubResource("RectangleShape2D_e4p34")
 
 [node name="shadow" type="Sprite2D" parent="." unique_id=1672233243]
-modulate = Color(1, 1, 1, 0.37254903)
+modulate = Color(1, 1, 1, 0.6862745)
 z_index = -1
 position = Vector2(0, 72.00001)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("10_q0i8f")
 
-[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=685114359]
+[node name="sprite" type="Node2D" parent="." unique_id=1142477086]
+
+[node name="hero" type="AnimatedSprite2D" parent="sprite" unique_id=685114359]
+visible = false
 material = SubResource("ShaderMaterial_e4p34")
 position = Vector2(0, -24)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_cicqb")
 animation = &"front"
+speed_scale = 0.6
+
+[node name="girl" type="AnimatedSprite2D" parent="sprite" unique_id=631017058]
+visible = false
+material = SubResource("ShaderMaterial_e4p34")
+position = Vector2(0, -24)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_eyb6c")
+animation = &"side"
+speed_scale = 0.6
+
+[node name="anime" type="AnimatedSprite2D" parent="sprite" unique_id=1747877418]
+visible = false
+material = SubResource("ShaderMaterial_e4p34")
+position = Vector2(0, -24)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_qpopc")
+animation = &"side"
 speed_scale = 0.6
 
 [node name="blast_timer" type="Timer" parent="." unique_id=1777022212]
@@ -164,10 +322,17 @@ autostart = true
 wait_time = 0.05
 one_shot = true
 
+[node name="Timer" type="Timer" parent="." unique_id=326125294]
+wait_time = 0.2
+autostart = true
+
 [connection signal="died" from="." to="." method="_on_died"]
 [connection signal="fell_into_hole" from="." to="." method="_on_fell_into_hole"]
+[connection signal="got_healed" from="." to="." method="_on_got_healed"]
 [connection signal="got_hit" from="." to="." method="_on_got_hit"]
 [connection signal="inv_end" from="." to="." method="_on_inv_end"]
+[connection signal="status_effect_cleared" from="." to="." method="_on_status_effect_cleared"]
 [connection signal="body_entered" from="Sword" to="." method="_on_sword_body_entered"]
 [connection signal="timeout" from="blast_timer" to="." method="_on_blast_timer_timeout"]
 [connection signal="timeout" from="atk_timer" to="." method="_on_atk_timer_timeout"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

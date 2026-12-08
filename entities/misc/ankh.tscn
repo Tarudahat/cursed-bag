@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dbc0180co7kyx"]
+
+[ext_resource type="Shader" uid="uid://y1snst5y38dn" path="res://entities/misc/ankh.gdshader" id="1_1ht36"]
+[ext_resource type="Script" uid="uid://dnj55hmpf5he3" path="res://entities/misc/ankh.gd" id="1_712co"]
+[ext_resource type="Texture2D" uid="uid://dgp1kcrvgm3re" path="res://assets/items/ankh.png" id="3_712co"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_712co"]
+shader = ExtResource("1_1ht36")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ht36"]
+radius = 112.28535
+
+[node name="Ankh" type="Area2D" unique_id=1152460076]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_712co")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1858155522]
+material = SubResource("ShaderMaterial_712co")
+texture = ExtResource("3_712co")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=453446477]
+shape = SubResource("CircleShape2D_1ht36")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

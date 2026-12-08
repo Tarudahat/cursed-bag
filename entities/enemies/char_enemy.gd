@@ -4,6 +4,14 @@ class_name CharEnemy
 var gem = preload("res://entities/misc/gem.tscn")
 var agro: bool = false
 
+enum EnemyType {SUPPORT, DPS}
+
+static var min_spawn_count_base: int = 3
+@export var enemy_type: EnemyType = EnemyType.DPS
+@export var min_spawn_count: int = min_spawn_count_base
+@export var max_spawn_count: int = 10
+@export var dungeon_lvl_appear: int = 0
+
 @export var value = 10
 @export var default_death = true
 
@@ -20,10 +28,13 @@ func damage(amount: int) -> void:
 		dmg_timer.start()
 		hp -= amount
 		emit_signal("got_hit", hp)
+		Sounds.play_oof_e(global_position) 
 		
 		if hp <= 0:
 			emit_signal("died")
 			if default_death:
+				if Globals:
+					Globals.enemies_defeated_count += 1
 				for i in value:
 					var gem_inst = gem.instantiate()
 					gem_inst.position = position + Vector2(randi_range(-10, 10), randi_range(-10, 10))

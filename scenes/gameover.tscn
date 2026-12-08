@@ -2,6 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://tgd82exue5fy" path="res://assets/UI/gameover.png" id="1_ncp31"]
 [ext_resource type="Script" uid="uid://3bycahfkxydn" path="res://scenes/gameover.gd" id="2_dy3ie"]
+[ext_resource type="Texture2D" uid="uid://c8q30vbyh5akp" path="res://assets/UI/quit_btn.png" id="3_2mkfd"]
+[ext_resource type="Texture2D" uid="uid://c7xl2xvwcdewq" path="res://assets/UI/titlescreen_btn.png" id="4_mt7yr"]
+[ext_resource type="Texture2D" uid="uid://c3bp60qwm6ft8" path="res://assets/UI/play_again_btn.png" id="5_qwp2v"]
+[ext_resource type="FontFile" uid="uid://bp850dd4q0755" path="res://assets/nums.otf" id="6_qwp2v"]
+
+[sub_resource type="Theme" id="Theme_3gj0k"]
+default_base_scale = 120.0
+default_font = ExtResource("6_qwp2v")
+default_font_size = 120
 
 [node name="gameoverscreen" type="TextureRect" unique_id=546637633]
 anchors_preset = 15
@@ -13,3 +22,78 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 texture = ExtResource("1_ncp31")
 script = ExtResource("2_dy3ie")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=502647394]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 776.0
+offset_right = 440.0
+offset_bottom = 1056.0
+pivot_offset = Vector2(176, 136)
+
+[node name="TextureRect" type="TextureRect" parent="TextureButton" unique_id=267194653]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 23.999998
+offset_right = 516.0
+offset_bottom = 394.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_2mkfd")
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=1255738444]
+layout_mode = 0
+offset_left = 928.0
+offset_top = 840.0
+offset_right = 1416.0
+offset_bottom = 1160.0
+
+[node name="TextureRect" type="TextureRect" parent="TextureButton2" unique_id=1375927237]
+layout_mode = 0
+offset_left = -296.0
+offset_top = -55.999985
+offset_right = 724.0
+offset_bottom = 394.0
+rotation = -0.25132743
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(510, 195.70483)
+texture = ExtResource("4_mt7yr")
+
+[node name="TextureButton3" type="TextureButton" parent="." unique_id=1162657553]
+layout_mode = 0
+offset_left = 1432.0
+offset_top = 872.0
+offset_right = 1888.0
+offset_bottom = 1200.0
+
+[node name="TextureRect" type="TextureRect" parent="TextureButton3" unique_id=1535017481]
+layout_mode = 0
+offset_left = -304.00012
+offset_top = -56.0
+offset_right = 715.99994
+offset_bottom = 393.99997
+rotation = 0.17453292
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(510, 225.00012)
+texture = ExtResource("5_qwp2v")
+
+[node name="Label" type="Label" parent="." unique_id=190903286]
+modulate = Color(0.28627452, 0.23137255, 0.23137255, 1)
+layout_mode = 0
+offset_left = 952.0
+offset_top = 408.0
+offset_right = 1236.0
+offset_bottom = 525.0
+rotation = 0.2617994
+theme = SubResource("Theme_3gj0k")
+text = "5/15"
+horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="TextureButton" to="." method="_on_texture_button_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton" to="." method="_on_texture_button_mouse_exited"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="mouse_entered" from="TextureButton2" to="." method="_on_texture_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton2" to="." method="_on_texture_button_2_mouse_exited"]
+[connection signal="pressed" from="TextureButton2" to="." method="_on_texture_button_2_pressed"]
+[connection signal="mouse_entered" from="TextureButton3" to="." method="_on_texture_button_3_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton3" to="." method="_on_texture_button_3_mouse_exited"]
+[connection signal="pressed" from="TextureButton3" to="." method="_on_texture_button_3_pressed"]

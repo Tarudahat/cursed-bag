@@ -7,6 +7,7 @@ var should_free: bool = false
 
 func _ready() -> void:
 	$AnimationPlayer.play("boom")
+	Sounds.play_boom(global_position)
 
 func _process(delta: float) -> void:
 	if should_free:

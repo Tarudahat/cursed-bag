@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dqvra80fheggt"]
+
+[ext_resource type="Script" uid="uid://ca3ydgqbab130" path="res://entities/terrain/puzzles/puzzle_props/num_button.gd" id="1_j4f61"]
+[ext_resource type="FontFile" uid="uid://bp850dd4q0755" path="res://assets/nums.otf" id="2_e3bn7"]
+[ext_resource type="Texture2D" uid="uid://cb532qbd6485i" path="res://assets/tileset/switch_off.png" id="2_h0qun"]
+[ext_resource type="Texture2D" uid="uid://b4b4wudpggwo0" path="res://assets/tileset/c0.png" id="4_h0qun"]
+[ext_resource type="Texture2D" uid="uid://tq8dv60mdhct" path="res://assets/tileset/c1.png" id="5_bgjq7"]
+[ext_resource type="Texture2D" uid="uid://du8uadn0go2s5" path="res://assets/tileset/c2.png" id="6_pyee4"]
+[ext_resource type="Texture2D" uid="uid://cytixjj262av2" path="res://assets/tileset/c3.png" id="7_cauir"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b5861"]
+radius = 72.0
+
+[sub_resource type="Theme" id="Theme_b5861"]
+default_base_scale = 120.0
+default_font = ExtResource("2_e3bn7")
+default_font_size = 120
+
+[node name="CharEntity" type="CharacterBody2D" unique_id=847625274]
+collision_layer = 64
+collision_mask = 75
+script = ExtResource("1_j4f61")
+default_status_effect_behaviours = false
+immortal = true
+interacts_with_floor = false
+auto_free_on_death = false
+blast_resistant = true
+inv_duration = 0.3
+metadata/_custom_type_script = "uid://begn1lkahd4y4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=476858884]
+shape = SubResource("CircleShape2D_b5861")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=648744696]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_h0qun")
+
+[node name="Label" type="Label" parent="." unique_id=710861909]
+modulate = Color(0.12941177, 0.11372549, 0.11764706, 0.8784314)
+offset_left = -32.0
+offset_top = -64.0
+offset_right = 31.0
+offset_bottom = 53.0
+theme = SubResource("Theme_b5861")
+text = "1"
+
+[node name="Countables" type="Node2D" parent="." unique_id=1007187871]
+position = Vector2(0, 24)
+
+[node name="countable_sprite1" type="Sprite2D" parent="Countables" unique_id=1783884321]
+visible = false
+position = Vector2(0, -176)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_h0qun")
+
+[node name="countable_sprite2" type="Sprite2D" parent="Countables" unique_id=1191212190]
+visible = false
+position = Vector2(0, -176)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_bgjq7")
+
+[node name="countable_sprite3" type="Sprite2D" parent="Countables" unique_id=1398879533]
+visible = false
+position = Vector2(0, -176)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("6_pyee4")
+
+[node name="countable_sprite4" type="Sprite2D" parent="Countables" unique_id=214312708]
+visible = false
+position = Vector2(0, -176)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("7_cauir")
+
+[connection signal="got_hit" from="." to="." method="_on_got_hit"]

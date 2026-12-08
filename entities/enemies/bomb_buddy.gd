@@ -23,6 +23,8 @@ func _ready() -> void:
 func explode() -> void:
 	var expl_inst = explosion.instantiate()
 	expl_inst.global_position = global_position
+	if has_status_effect(StatusEffect.TINY):
+		expl_inst.scale *= scale.x
 	get_parent().add_child(expl_inst)
 	queue_free()
 
@@ -49,7 +51,9 @@ func _physics_process(delta: float) -> void:
 			is_jumping = true
 			jump_start_pos = global_position
 			jump_target_pos = Globals.player_node.global_position
+			$Sprite2D.play("jump")
 			set_collision_mask_value(2, false)
+			set_collision_mask_value(8, false)
 			$CollisionShape2D.disabled = true
 			
 		if is_jumping:
@@ -66,6 +70,8 @@ func _physics_process(delta: float) -> void:
 
 			if t >= 0.9:
 				set_collision_mask_value(2, true)
+				set_collision_mask_value(8, true)
+				set_collision_mask_value(1, false)
 				$CollisionShape2D.disabled = false
 	
 	char_entity_move_and_slide()
@@ -107,3 +113,8 @@ func _on_got_hit(hp: Variant) -> void:
 
 func _on_inv_end() -> void:
 	$Sprite2D.material.set_shader_parameter("enabled", false)
+
+
+func _on_timer_timeout() -> void:
+	$shadow.flip_h = !$shadow.flip_h
+	$shadow.flip_v = !$shadow.flip_v

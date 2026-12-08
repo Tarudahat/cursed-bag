@@ -2,6 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://b0maromv8uwbh" path="res://assets/UI/titlescreen.png" id="1_3jj3l"]
 [ext_resource type="Script" uid="uid://khpmaijkn66i" path="res://scenes/titlescreen.gd" id="1_6d6rd"]
+[ext_resource type="Texture2D" uid="uid://ckwxj0b61bl3r" path="res://assets/UI/play_btn.png" id="3_tt55a"]
+[ext_resource type="Texture2D" uid="uid://pjbblytdss7" path="res://assets/UI/tutorial_btn.png" id="4_t7v6v"]
+[ext_resource type="Texture2D" uid="uid://0prdus407ihp" path="res://assets/UI/gacha_btn.png" id="4_vhbaf"]
+[ext_resource type="Texture2D" uid="uid://c8q30vbyh5akp" path="res://assets/UI/quit_btn.png" id="6_v6ms7"]
+[ext_resource type="Texture2D" uid="uid://cefrjrsjnyalv" path="res://assets/UI/options_btn.png" id="7_rpvs4"]
+[ext_resource type="SpriteFrames" uid="uid://i6kd6ihl60xu" path="res://assets/curse_squigle.tres" id="8_8or72"]
+[ext_resource type="Texture2D" uid="uid://cv6g0xtqqyuul" path="res://assets/UI/cursed_bag.png" id="8_84han"]
+[ext_resource type="FontFile" uid="uid://bp850dd4q0755" path="res://assets/nums.otf" id="11_hcbn3"]
+[ext_resource type="SpriteFrames" uid="uid://dlo6usosdxxh3" path="res://assets/gem_sprite_anim.tres" id="11_v7hj3"]
+
+[sub_resource type="Theme" id="Theme_w77yj"]
+default_base_scale = 70.0
+default_font = ExtResource("11_hcbn3")
+default_font_size = 70
 
 [node name="titlescreen" type="TextureRect" unique_id=860765219]
 anchors_preset = 15
@@ -12,25 +26,185 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 texture = ExtResource("1_3jj3l")
+expand_mode = 2
 script = ExtResource("1_6d6rd")
 
-[node name="Button" type="Button" parent="." unique_id=798728025]
+[node name="Button3" type="TextureButton" parent="." unique_id=638407850]
 layout_mode = 0
-offset_left = 738.5
-offset_top = 577.5
-offset_right = 861.5
-offset_bottom = 608.5
-scale = Vector2(6.841851, 7.5470686)
-text = "PLAY"
+offset_left = 6.0
+offset_top = 694.0
+offset_right = 806.0
+offset_bottom = 1154.0
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(393.3333, 235)
 
-[node name="Button2" type="Button" parent="." unique_id=750455443]
+[node name="TextureRect" type="TextureRect" parent="Button3" unique_id=765706355]
 layout_mode = 0
-offset_left = 738.5
-offset_top = 962.5
-offset_right = 861.5
-offset_bottom = 993.5
-scale = Vector2(6.841851, 7.5470686)
-text = "GACHA"
+offset_right = 800.0
+offset_bottom = 460.0
+pivot_offset = Vector2(394.44446, 245)
+texture = ExtResource("4_t7v6v")
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="Button2" type="TextureButton" parent="." unique_id=1950914138]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 502.0
+offset_right = 860.0
+offset_bottom = 936.0
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(299.99994, 208.33331)
+
+[node name="TextureRect" type="TextureRect" parent="Button2" unique_id=885137783]
+layout_mode = 0
+offset_right = 650.0
+offset_bottom = 434.0
+pivot_offset = Vector2(300.00006, 212.77777)
+texture = ExtResource("4_vhbaf")
+
+[node name="Button" type="TextureButton" parent="." unique_id=486869094]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 335.00003
+offset_right = 699.0
+offset_bottom = 725.0
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(333.33334, 173.33331)
+
+[node name="TextureRect" type="TextureRect" parent="Button" unique_id=1570460925]
+layout_mode = 0
+offset_right = 700.0
+offset_bottom = 390.0
+pivot_offset = Vector2(326.11108, 169.4444)
+texture = ExtResource("3_tt55a")
+
+[node name="Button4" type="TextureButton" parent="." unique_id=817526075]
+layout_mode = 0
+offset_left = 1394.0001
+offset_top = 818.0
+offset_right = 1894.0001
+offset_bottom = 1188.0
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(230, 165)
+
+[node name="TextureRect" type="TextureRect" parent="Button4" unique_id=948165944]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 370.0
+pivot_offset = Vector2(228.33325, 176.66675)
+texture = ExtResource("6_v6ms7")
+
+[node name="Button5" type="TextureButton" parent="." unique_id=209306455]
+layout_mode = 0
+offset_left = 1345.0
+offset_top = 599.0
+offset_right = 2145.0
+offset_bottom = 999.00006
+scale = Vector2(0.55, 0.55)
+pivot_offset = Vector2(383.63647, 183.63647)
+
+[node name="TextureRect" type="TextureRect" parent="Button5" unique_id=479249447]
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 400.0
+pivot_offset = Vector2(373.38818, 171.57019)
+texture = ExtResource("7_rpvs4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1170223410]
+position = Vector2(1025, 467.00006)
+rotation = 0.75957763
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("8_8or72")
+autoplay = "default"
+frame_progress = 0.66696846
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1608953965]
+position = Vector2(1326.0001, 640.00006)
+rotation = 0.023214057
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("8_8or72")
+autoplay = "default"
+frame_progress = 0.59835726
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="." unique_id=23587154]
+position = Vector2(1273, 494)
+rotation = -3.801848
+scale = Vector2(-0.45, -0.45)
+sprite_frames = ExtResource("8_8or72")
+autoplay = "default"
+frame_progress = 0.59835726
+
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="." unique_id=646191438]
+position = Vector2(944, 634)
+rotation = -0.23921975
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("8_8or72")
+autoplay = "default"
+frame_progress = 0.59835726
+
+[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="." unique_id=303214744]
+position = Vector2(1027, 774)
+rotation = -1.1468976
+scale = Vector2(0.45, 0.45)
+sprite_frames = ExtResource("8_8or72")
+autoplay = "default"
+frame_progress = 0.59835726
+
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="." unique_id=487828879]
+position = Vector2(1246, 774)
+rotation = -2.386418
+scale = Vector2(-0.45, -0.45)
+sprite_frames = ExtResource("8_8or72")
+autoplay = "default"
+frame_progress = 0.59835726
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1788870115]
+position = Vector2(1123, 613)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("8_84han")
+
+[node name="Label" type="Label" parent="." unique_id=140996759]
+modulate = Color(0.14826289, 0.18461362, 0.22109607, 0.8509804)
+layout_mode = 0
+offset_left = 1045.0
+offset_top = 886.0
+offset_right = 1431.0
+offset_bottom = 1025.5833
+theme = SubResource("Theme_w77yj")
+text = "500"
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="." unique_id=1771741020]
+position = Vector2(980, 917)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("11_v7hj3")
+autoplay = "default"
+frame_progress = 0.6373021
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1178239507]
+layout_mode = 0
+offset_left = 987.0
+offset_top = 468.0
+offset_right = 1263.0
+offset_bottom = 754.0
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=775374455]
+current = true
+
+[connection signal="focus_entered" from="Button3" to="." method="_on_button_3_focus_entered"]
+[connection signal="mouse_entered" from="Button3" to="." method="_on_button_3_mouse_entered"]
+[connection signal="mouse_exited" from="Button3" to="." method="_on_button_3_mouse_exited"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
+[connection signal="mouse_entered" from="Button2" to="." method="_on_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="Button2" to="." method="_on_button_2_mouse_exited"]
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="focus_entered" from="Button4" to="." method="_on_button_4_focus_entered"]
+[connection signal="mouse_entered" from="Button4" to="." method="_on_button_4_mouse_entered"]
+[connection signal="mouse_exited" from="Button4" to="." method="_on_button_4_mouse_exited"]
+[connection signal="pressed" from="Button4" to="." method="_on_button_4_pressed"]
+[connection signal="focus_entered" from="Button5" to="." method="_on_button_5_focus_entered"]
+[connection signal="mouse_entered" from="Button5" to="." method="_on_button_5_mouse_entered"]
+[connection signal="mouse_exited" from="Button5" to="." method="_on_button_5_mouse_exited"]
+[connection signal="pressed" from="Button5" to="." method="_on_button_5_pressed"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

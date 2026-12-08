@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d3eupj8w40g20"
+path="res://.godot/imported/Moody Dungeon.ogg-2baca65905ea369481eabcc4f76642af.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/Moody Dungeon.ogg"
+dest_files=["res://.godot/imported/Moody Dungeon.ogg-2baca65905ea369481eabcc4f76642af.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -27,6 +27,7 @@ func _ready() -> void:
 	add_child(atk_stage_timer)
 	atk_stage_timer.timeout.connect(_on_atk_stage_timer_timeout)
 	
+	
 func _on_atk_stage_timer_timeout():
 	# start timer next stage
 	current_atk_stage = next_stage(current_atk_stage)

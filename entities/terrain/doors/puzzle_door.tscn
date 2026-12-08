@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ds247m14muviv"]
+
+[ext_resource type="Script" uid="uid://hi0iriydcjkj" path="res://entities/terrain/doors/locked_door.gd" id="1_v6enk"]
+[ext_resource type="Texture2D" uid="uid://ddbkp025ejfgo" path="res://assets/tileset/puzzle_door_side.png" id="2_v1o04"]
+[ext_resource type="Texture2D" uid="uid://bhj0v6qgaorbb" path="res://assets/tileset/puzzle_door_top.png" id="3_i0vn0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4vqge"]
+size = Vector2(176, 350)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30sld"]
+size = Vector2(352, 240)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ql41k"]
+radius = 248.129
+
+[node name="PuzzleDoor" type="StaticBody2D" unique_id=489656728]
+script = ExtResource("1_v6enk")
+is_locked_door = false
+
+[node name="SideLockedDoor" type="Sprite2D" parent="." unique_id=788450035]
+visible = false
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_v1o04")
+
+[node name="SideCollisionShape" type="CollisionShape2D" parent="." unique_id=1180485879]
+visible = false
+position = Vector2(-4, 2)
+shape = SubResource("RectangleShape2D_4vqge")
+disabled = true
+
+[node name="UpperLockedDoor" type="Sprite2D" parent="." unique_id=1933631843]
+visible = false
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_i0vn0")
+
+[node name="UpperCollisionShape" type="CollisionShape2D" parent="." unique_id=1957888828]
+visible = false
+shape = SubResource("RectangleShape2D_30sld")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2068743234]
+collision_mask = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=910633871]
+shape = SubResource("CircleShape2D_ql41k")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

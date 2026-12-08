@@ -2,6 +2,7 @@ extends Area2D
 
 @export var status_effect: CharEntity.StatusEffect = CharEntity.StatusEffect.SLOW
 @export var effect_duration: float = 5.0
+@export var player_target_only: bool = true
 
 @export var cloud_duration: float = 2
 @export var re_poof_interval: float = 1
@@ -26,6 +27,9 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharEntity:
+		if player_target_only && !body is Player:
+			return
+		
 		if !body.has_status_effect(status_effect):
 			body.apply_status_effect(status_effect, effect_duration)
 
@@ -41,3 +45,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 
 func _on_re_poof_timer_timeout() -> void:
 	should_poof = true
+
+
+func _on_timer_timeout() -> void:
+	$Sprite2D.flip_h = !$Sprite2D.flip_h 

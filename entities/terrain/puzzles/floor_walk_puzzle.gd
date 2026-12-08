@@ -8,6 +8,7 @@ var puzzle_tiles: Dictionary
 # Vector2i - floor_type
 var last_tile_pos: Vector2i = Vector2i.ZERO
 var puzzle_finished: bool = false
+var doing_puzzle: bool = false
 
 enum FloorType {NORMAL, O, X}
 
@@ -37,7 +38,7 @@ func gen_floor_maze(max_iters: int = 5):
 					checked_direction.append(neighbour_dir)
 					var neighbour_tiledata: TileData = tilemap.get_cell_tile_data(tile_pos + neighbour_dir)
 
-					if neighbour_tiledata && !neighbour_tiledata.get_custom_data("is_wall") && initial_room == level.global_to_room(level.tilemap_to_global(tile_pos + neighbour_dir)):
+					if neighbour_tiledata && !neighbour_tiledata.get_custom_data("is_wall") && initial_room == level.global_to_room(level.tilemap_to_global(tile_pos + neighbour_dir)) && initial_room == level.global_to_room(level.tilemap_to_global(tile_pos + neighbour_dir+neighbour_dir)):
 						var floor_type: FloorType = neighbour_tiledata.get_custom_data("floor_type")
 
 						# place tile down here, update current tile pos
@@ -45,8 +46,8 @@ func gen_floor_maze(max_iters: int = 5):
 
 						match floor_type:
 							FloorType.NORMAL:
-								tilemap.set_cell(tile_pos, 0, Vector2i(2, 3)) # O
-								puzzle_tiles[tile_pos] = FloorType.O
+								tilemap.set_cell(tile_pos, 0, Vector2i(3, 3)) # X
+								puzzle_tiles[tile_pos] = FloorType.X
 							FloorType.O:
 								tilemap.set_cell(tile_pos, 0, Vector2i(3, 3)) # X
 								puzzle_tiles[tile_pos] = FloorType.X
@@ -84,13 +85,19 @@ func _process(_delta: float) -> void:
 					match floor_type:
 						FloorType.O:
 							tilemap.set_cell(tile_pos, 0, Vector2i(3, 3)) # X
+							Sounds.play_note(3)
+							doing_puzzle = true
 						FloorType.X:
 							tilemap.set_cell(tile_pos, 0, Vector2i(2, 3)) # O
+							Sounds.play_note(7)
+							doing_puzzle = true
 						FloorType.NORMAL:
-							reset_puzzle_tiles()
-							emit_signal("puzzle_failed")
+							if doing_puzzle:
+								reset_puzzle_tiles()
+								emit_signal("puzzle_failed")
+								doing_puzzle = false
 
-					if all_puzzle_tiles(FloorType.X):
+					if all_puzzle_tiles(FloorType.O):
 						puzzle_finished = true
 						emit_signal("puzzle_succeeded")
 

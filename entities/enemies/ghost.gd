@@ -11,6 +11,7 @@ func _ready() -> void:
 	speed = 150.0
 	init_pos = position
 	$AnimatedSprite2D.play()
+	$AnimatedSprite2D.material.set_shader_parameter("enabled", false)
 
 func _physics_process(_delta: float) -> void:
 	if not agro && not moving_to_target:
@@ -21,7 +22,7 @@ func _physics_process(_delta: float) -> void:
 	if agro && plyr != null:
 		var mov_dir = position.direction_to(plyr.position)
 		$AnimatedSprite2D.flip_h = mov_dir.x >= 0
-		velocity = mov_dir * speed * 1.2 * speed_multiply
+		velocity = mov_dir * speed * 1.3 * speed_multiply
 	
 	char_entity_move_and_slide()
 
@@ -44,6 +45,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Player:
 		agro = true
 		plyr = body
+		Sounds.play_ooo(global_position)
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body is Player:

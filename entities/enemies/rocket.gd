@@ -2,6 +2,7 @@ extends Area2D
 class_name Rocket
 
 var explosion = preload("res://entities/explosion_area.tscn")
+var player_owned: bool = false
 
 var knockback_strength = 6000
 var should_explode: bool = false
@@ -17,14 +18,18 @@ var t: float = 0.0
 var collision_threshold_t: float = 0.98
 
 func _ready() -> void:
-	$AnimatedSprite2D.play("default")
+	if player_owned:
+		$AnimatedSprite2D.play("player")
+	else:
+		$AnimatedSprite2D.play("default")
 	start_position = global_position
-	middle_position = target_position * 1.3 + start_position.direction_to(target_position).orthogonal() * 1100
+	middle_position = lerp(start_position,target_position,0.75) + Vector2.UP*700
 	$TargetMarker.top_level = true
-	$TargetMarker.global_position = target_position
+	$TargetMarker.global_position = target_position + Vector2.DOWN * 100
 	set_collision_mask_value(5, false)
 	set_collision_mask_value(3, false)
 	set_collision_mask_value(4, false)
+	Sounds.play_fwoot(global_position)
 
 func _physics_process(delta: float) -> void:
 	velocity = global_position.direction_to(target_position) * speed * target_position.distance_to(start_position) * 0.001
@@ -58,3 +63,8 @@ func _on_body_entered(body: Node2D) -> void:
 		body.get_parent().knockback(global_position.direction_to(body.global_position) * knockback_strength)
 	if body != owner_entity:
 		should_explode = true
+
+
+func _on_timer_timeout() -> void:
+	$TargetMarker.flip_h = !$TargetMarker.flip_h
+	$TargetMarker.flip_v = !$TargetMarker.flip_v

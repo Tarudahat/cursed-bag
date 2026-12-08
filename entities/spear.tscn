@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dqjsnom7klwtw"]
 
 [ext_resource type="Script" uid="uid://ces43l55nvfbb" path="res://entities/spear.gd" id="1_3axru"]
-[ext_resource type="Texture2D" uid="uid://bl63drgpe423w" path="res://icon.svg" id="1_lxi0x"]
+[ext_resource type="Texture2D" uid="uid://87s2w4a2ofkw" path="res://assets/enemy/spear_enemy.png" id="2_3axru"]
 
 [sub_resource type="Animation" id="Animation_lxi0x"]
 length = 0.001
@@ -27,7 +27,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(2.9600008, 0.24000055)]
+"values": [Vector2(0.5, 0.5)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -96,7 +96,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_ra5nq"]
 resource_name = "jab"
-length = 0.76666665
+length = 1.3333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -104,10 +104,10 @@ tracks/0/path = NodePath("Sprite2D:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.56666666, 0.76666665),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.56666666, 0.76, 0.76666665, 1.0333333, 1.3333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(-55, 0), Vector2(350, 0)]
+"values": [Vector2(0, 0), Vector2(-55, 0), Vector2(350, 0), Vector2(350, 0), Vector2(350, 0), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -116,10 +116,10 @@ tracks/1/path = NodePath("CollisionShape2D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.56666666, 0.76666665),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.56666666, 0.76666665, 1.3333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(130, 0), Vector2(500, 0)]
+"values": [Vector2(0, 0), Vector2(130, 0), Vector2(500, 0), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -146,12 +146,12 @@ radius = 75.0
 
 [node name="Spear" type="Area2D" unique_id=650557577]
 collision_layer = 12
-collision_mask = 143
+collision_mask = 207
 script = ExtResource("1_3axru")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=85655250]
-scale = Vector2(2.9600008, 0.24000055)
-texture = ExtResource("1_lxi0x")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_3axru")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=338231897]
 libraries/ = SubResource("AnimationLibrary_qnwdc")

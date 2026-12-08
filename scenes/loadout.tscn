@@ -3,6 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://dhen32jrd63s3" path="res://assets/UI/loadout.png" id="1_x2asy"]
 [ext_resource type="Script" uid="uid://bcy3sl5jlbkwl" path="res://scenes/loadout.gd" id="1_y4ltr"]
 [ext_resource type="PackedScene" uid="uid://c6h0vulj3yytr" path="res://scenes/carousel.tscn" id="2_a3k4y"]
+[ext_resource type="PackedScene" uid="uid://dv8exb8t5ef7b" path="res://scenes/tool_selection_menu.tscn" id="4_dg2ov"]
+[ext_resource type="Texture2D" uid="uid://cbguaoe5r8fnl" path="res://assets/UI/back_btn.png" id="4_jid3f"]
+[ext_resource type="Texture2D" uid="uid://ce72rd6n0ie0v" path="res://assets/UI/venture_forth_btn.png" id="5_g1o8j"]
+[ext_resource type="Texture2D" uid="uid://cfb7b3q2gbgjo" path="res://assets/UI/no_tools.png" id="7_sk3ao"]
 
 [node name="Loadout" type="Control" unique_id=1049888389]
 layout_mode = 3
@@ -11,11 +15,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.84000015, 0.84000015)
 script = ExtResource("1_y4ltr")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1008228326]
-visible = false
 z_index = -2
 layout_mode = 1
 anchors_preset = 15
@@ -30,37 +32,83 @@ stretch_mode = 2
 
 [node name="CharaCarousel" parent="." unique_id=1186769511 instance=ExtResource("2_a3k4y")]
 layout_mode = 1
-offset_left = 379.7618
-offset_top = 141.66664
-offset_right = 379.76172
-offset_bottom = 141.66663
+offset_left = 299.0
+offset_top = 201.0
+offset_right = 299.0
+offset_bottom = 201.0
+scale = Vector2(0.5, 0.5)
 
 [node name="WeaponCarousel" parent="." unique_id=149895897 instance=ExtResource("2_a3k4y")]
 layout_mode = 1
-offset_left = 379.76184
-offset_top = 621.42847
-offset_right = 379.76172
-offset_bottom = 621.42847
+offset_left = 265.99997
+offset_top = 563.0
+offset_right = 266.0
+offset_bottom = 563.0
+scale = Vector2(0.55, 0.55)
 carousel_resource_dir = "res://assets/UI/carousel_02"
 
-[node name="ButtonBack" type="Button" parent="." unique_id=721996220]
+[node name="ButtonBack" type="TextureButton" parent="." unique_id=577978217]
 layout_mode = 0
-offset_left = 274.99997
-offset_top = 1151.1902
-offset_right = 324.99997
-offset_bottom = 1182.1902
+offset_left = 164.0
+offset_top = 917.0
+offset_right = 207.92468
+offset_bottom = 949.20294
 scale = Vector2(9.561822, 6.4590364)
-text = "BACK"
 
-[node name="ButtonStart" type="Button" parent="." unique_id=282159841]
+[node name="TextureRect" type="TextureRect" parent="ButtonBack" unique_id=407371039]
 layout_mode = 0
-offset_left = 1002.38074
-offset_top = 1151.1902
-offset_right = 1123.3807
-offset_bottom = 1182.1902
-scale = Vector2(7.801823, 6.4590364)
-text = "Venture Forth!"
+offset_left = -269.40472
+offset_top = -160.55026
+offset_right = 380.59528
+offset_bottom = 189.44974
+scale = Vector2(0.07, 0.09)
+pivot_offset = Vector2(290.21664, 175.46472)
+texture = ExtResource("4_jid3f")
 
+[node name="ButtonStart" type="TextureButton" parent="." unique_id=1620931269]
+layout_mode = 0
+offset_left = 1217.0
+offset_top = 882.0
+offset_right = 1283.1384
+offset_bottom = 923.9567
+scale = Vector2(7.801823, 6.4590364)
+
+[node name="TextureRect" type="TextureRect" parent="ButtonStart" unique_id=458159912]
+layout_mode = 0
+offset_left = -429.5149
+offset_top = -307.47595
+offset_right = 510.4851
+offset_bottom = 292.52405
+scale = Vector2(0.085, 0.09)
+pivot_offset = Vector2(469.9757, 328.5664)
+texture = ExtResource("5_g1o8j")
+
+[node name="Control" parent="." unique_id=1499976265 instance=ExtResource("4_dg2ov")]
+layout_mode = 1
+offset_left = 785.0001
+offset_top = 177.0
+offset_right = 785.00024
+offset_bottom = -395.2223
+
+[node name="NoTools" type="TextureRect" parent="." unique_id=626773623]
+layout_mode = 0
+offset_left = 985.0
+offset_top = 300.0
+offset_right = 1668.0
+offset_bottom = 663.0
+rotation = 0.09599311
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("7_sk3ao")
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=833849529]
+current = true
+
+[connection signal="carousel_update" from="CharaCarousel" to="." method="_on_chara_carousel_carousel_update"]
+[connection signal="carousel_update" from="WeaponCarousel" to="." method="_on_weapon_carousel_carousel_update"]
 [connection signal="button_up" from="ButtonBack" to="." method="_on_button_back_button_up"]
+[connection signal="mouse_entered" from="ButtonBack" to="." method="_on_button_back_mouse_entered"]
+[connection signal="mouse_exited" from="ButtonBack" to="." method="_on_button_back_mouse_exited"]
 [connection signal="pressed" from="ButtonBack" to="." method="_on_button_back_pressed"]
+[connection signal="mouse_entered" from="ButtonStart" to="." method="_on_button_start_mouse_entered"]
+[connection signal="mouse_exited" from="ButtonStart" to="." method="_on_button_start_mouse_exited"]
 [connection signal="pressed" from="ButtonStart" to="." method="_on_button_start_pressed"]

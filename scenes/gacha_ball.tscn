@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://qt7ieo2xbrrs"]
 
-[ext_resource type="Texture2D" uid="uid://ckomt0ky53us7" path="res://assets/enemy/caster.png" id="1_w2mp0"]
+[ext_resource type="Script" uid="uid://b5kh28sk32ppx" path="res://scenes/gacha_ball.gd" id="1_1j2ld"]
+[ext_resource type="Texture2D" uid="uid://dqj4qmqbv5fmy" path="res://assets/UI/g_ball01.png" id="1_w2mp0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mgdh5"]
-radius = 56.0
+radius = 64.0
 
 [node name="gacha_ball" type="RigidBody2D" unique_id=235603643]
 gravity_scale = 1.5
+script = ExtResource("1_1j2ld")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=61078624]
 shape = SubResource("CircleShape2D_mgdh5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417343241]
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_w2mp0")
